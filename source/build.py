@@ -42,7 +42,10 @@ r('<div id="ro" aria-live="polite"></div></details>','<p id="ri" aria-live="poli
 t,n=re.subn(r'(<div class="row" id="sec"[^>]*></div>)',r'\1\n<p id="lg"></p>',t);assert n==1
 r('<g id="lb"></g><g id="mk">','<g id="lb"></g><g id="fx" style="pointer-events:none"></g><g id="mk">')
 r("e.style.display=off.has(e.dataset.k)?'none':'';","{e.style.display=off.has(e.dataset.k)?'none':'';const c=clo(N[e.dataset.i]);e.classList.toggle('ff',!!c&&fer.has(c))}")
-r("lb.innerHTML=h;badges();","lb.innerHTML=h;badges();croix();")
+i=t.index(" let h='';const put=");j=t.index("lb.innerHTML=h;badges();");t=t[:i]+" badges();noms(z,bx);"+t[j+len("lb.innerHTML=h;badges();"):]
+r("const bx=[];$('nb')","const bx=[];NB.length=0;$('nb')");r("bx.push([x,y]);o=`","bx.push([x,y]);NB.push([x-15,y-15,x+15,y+15],[x+19*Math.cos(an/57.3)-8,y+19*Math.sin(an/57.3)-8,x+19*Math.cos(an/57.3)+8,y+19*Math.sin(an/57.3)+8]);o=`")
+r('<text y="27" text-anchor="middle" font-size="16" font-weight="700" fill="#14202b">${t}</text>','')
+r('stroke-width:4px;stroke-linejoin','stroke-width:5px;stroke-linejoin')
 r("for(const i of['gl','mk'])$(i)","for(const i of['gl','mk','fx'])$(i)")
 r("if(vue&&S.length){cadre(S);","if(vue)ouv=false;panneau();if(vue&&S.length){cadre(S);")
 r(";fit([Math.min(...x)-m,Math.min(...y)+98-m,Math.max(...x)+m,Math.max(...y)+98+m])}",",ph=$('pn').hidden?0:$('pn').offsetHeight+8,x0=Math.min(...x)-m,x1=Math.max(...x)+m,y0=Math.min(...y)-m,y1=Math.max(...y)+m,k=Math.min(s.clientWidth/(x1-x0),(s.clientHeight-ph)/(y1-y0));V={x:(x0+x1)/2,y:(y0+y1)/2+ph/2/k,k};go()}")
