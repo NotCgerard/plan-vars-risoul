@@ -296,9 +296,10 @@ function applique(e){E=e;base=new Set(F0.filter(k=>!e.st[k.split('|')[0]]));B.co
 const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 function bandeau(){const b=$('bu'),v=vieux();$('et').classList.toggle('al',v);
  let h='<p><b>Fermetures</b></p>';if(!E)h+='<p>Aucun bulletin reçu. Liste du 28 décembre au soir : <b>vérifiez les ouvertures vous-même.</b></p>';
- else{for(const s of['Vars','Risoul']){const x=E.st[s];h+=x?`<p>${s} : bulletin d${quand(x.maj).j?'’':'u '}${esc(quand(x.maj).t)}${x.ok?'':' (dernière lecture échouée)'}</p>`:`<p>${s} : liste du 28 décembre au soir</p>`}
+ else{for(const s of['Vars','Risoul']){const x=E.st[s];h+=x?`<p>${s} : bulletin lu ${quand(x.maj).j?'':'le '}${esc(quand(x.maj).t)}${x.ok?'':' (dernière lecture échouée)'}</p>`:`<p>${s} : liste du 28 décembre au soir</p>`}
   if(v)h+='<p><b>Ces fermetures ne sont pas d’aujourd’hui. Ne vous y fiez pas.</b></p>';
   const n=Object.values(E.e).filter(x=>x[0]==='P').length;if(!v&&n)h+=`<p>${n>1?`${n} ouvertures prévues, pas encore confirmées`:"1 ouverture prévue, pas encore confirmée"} par les stations.</p>`;
+  h+='<p>C’est l’heure de lecture : une station peut ne pas avoir encore signalé un changement.</p>';
   if(Object.values(E.li||{}).some(x=>x&&x!=='O'&&x!=='P'))h+='<p><b>Liaison Vars – Risoul annoncée fermée.</b></p>'}
  b.innerHTML=h+(msg?`<p>${msg}</p>`:'');$('ac').textContent=enc?'Lecture en cours…':'Actualiser les fermetures';$('ac').disabled=enc}
 const valide=e=>e?.v===1&&e.st&&e.e&&typeof e.e==='object'&&Object.values(e.st).every(x=>!isNaN(new Date(x.maj)))&&Object.values(e.e).every(x=>Array.isArray(x)&&'OPF'.includes(x[0]));
