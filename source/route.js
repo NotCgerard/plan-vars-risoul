@@ -17,10 +17,14 @@ const pos=(a,q)=>{const c=cum(a);let b=[1e9,0];for(let i=1;i<a.length;i++){const
 const AD={};const ed=(u,e)=>(AD[u]??=[]).push(e);
 G.p.forEach((p,i)=>{if(p.r)for(let j=1;j<p.r.length;j++)ed(p.r[j-1][0],{v:p.r[j][0],p:i,s:p.r[j-1][1],e:p.r[j][1],k:ky(p)})});
 G.l.forEach((l,i)=>ed(l.r[0],{v:l.r[1],l:i,k:ky(l)}));
+// passages où il faut pousser, mesurés sur le relief réel : [début, fin, longueur, montée, A arrivée ou D départ seulement]
+const dur=(i,s,e)=>(G.p[i].d||[]).filter(d=>Math.min(e,d[1])-Math.max(s,d[0])>(d[1]-d[0])*.5);
+const pouss=(z,av,ap)=>{if(!z.t)return'';const M=z.t.flatMap(([i,s,e],k)=>dur(i,s,e).filter(d=>d[4]==='A'?k===z.t.length-1&&e<=d[1]+1&&(!ap||ap.l!=null):d[4]!=='D'||k===0&&(!av||av.l!=null)));if(!M.length)return'';
+ const h=M.reduce((a,d)=>a+d[3],0),l=M.reduce((a,d)=>a+d[2],0);return h>=5?`<b>Remontée à faire en poussant</b> : environ ${h} m de montée sur ${l} m.`:`Passage plat${h>1?' ou en légère montée':''} sur ${l} m environ : gardez de la vitesse.`};
 // un point : {l:nom, n:nœuds} ou {l, p:tracé, t:position} (touché sur une piste) ou {l, tops:[nœuds]}
 function route(A0,B0,mx,tk,fx){
  const ok=e=>!fx.has(e.k)&&(e.l==null?RG[G.p[e.p].c]<=mx:!(tk&&G.l[e.l].t==='téléski'));
- const cost=(e,pk)=>e.l!=null?500+mid(G.l[e.l].pts)[2]*.2:(e.e-e.s)*(1+.1*RG[G.p[e.p].c])+(e.k===pk?0:25);
+ const cost=(e,pk)=>e.l!=null?500+mid(G.l[e.l].pts)[2]*.2:(e.e-e.s)*(1+.1*RG[G.p[e.p].c])+(e.k===pk?0:25)+dur(e.p,e.s,e.e).reduce((a,d)=>a+(d[3]>=5?d[3]*20:0),0);
  const D=new Map(),Q=[];const push=(c,n,k,pr,e)=>{const id=n+'\n'+k;if(D.has(id)&&D.get(id).c<=c)return;const o={c,n,k,pr,e,id};D.set(id,o);Q.push(o)};
  const sub=(o,s,e)=>({p:o.p,s,e,k:ky(G.p[o.p])});
  const ta=A0.p!=null&&G.p[A0.p],tb=B0.p!=null&&G.p[B0.p];
@@ -59,7 +63,7 @@ function calc(vue){gard();const h=$('ro');S=[];R.w=null;h.innerHTML='';if(R.a&&R
   h.innerHTML=`<p class="re">${L.length?`${L.length} remontée${L.length>1?'s':''}`:'Aucune remontée'}${mxc>=0?`, piste la plus difficile : ${CO[mxc]}`:''}</p><div class="al"><b>Avant de partir</b><p>Vérifiez que chaque étape est ouverte. Une étape fermée ? Touchez « C’est fermé » : l’itinéraire est recalculé.${der?` Remontée du trajet qui ferme la première : ${der.n}, ${hh(der.f)} (${B.ref}).`:''}</p>${tard(L)}${lia(S)}</div><ol class="st">${S.map((z,i)=>{const n=S[i+1],l=z.l!=null&&G.l[z.l],a=l&&A[l.n];
    const q=l?`${l.t[0].toUpperCase()+l.t.slice(1)}. Descendez en haut, à ${ca(a)}${mt(a[1])}. Ferme à ${hh(l.f)}.`:`${z.u?`Tronçon ${z.c==='verte'?'vert':z.c==='bleue'?'bleu':z.c==='rouge'?'rouge':'noir'}, sans nom sur le plan`:`Piste ${z.c}`}, jusqu’${!n?'à l’arrivée':n.l!=null?`au départ de la remontée ${nmS(n)}`:n.u?`à l’étape ${i+2}`:`à l’embranchement avec ${nmS(n)}`}.`;
    const f=z.k==='Risoul|Route à Carlos'||(z.t&&z.t.some(t=>t[0]===95))?' Passages plats signalés : gardez de la vitesse.':'';
-   return`<li><b class="k" style="--c:${l?C.lift:C[z.c]}">${i+1}</b><div><h3><button data-e="${i}">${nmS(z)}</button></h3><p>${q}${f}${avis(z.k,z.u)}</p></div><button class="x" data-f="${z.k}">C’est fermé</button></li>`}).join('')}</ol><p style="margin-top:12px">Le balisage sur place prime toujours sur cet itinéraire. <button class="z" id="rx" style="margin-top:8px">Effacer l’itinéraire</button></p>`;$('rx').onclick=()=>{efface();$('m').scrollIntoView({block:'start'})}}
+   return`<li><b class="k" style="--c:${l?C.lift:C[z.c]}">${i+1}</b><div><h3><button data-e="${i}">${nmS(z)}</button></h3><p>${q}${f}${avis(z.k,z.u)}</p>${(x=>x?`<p>${x}</p>`:'')(f?'':pouss(z,S[i-1],n))}</div><button class="x" data-f="${z.k}">C’est fermé</button></li>`}).join('')}</ol><p style="margin-top:12px">Le balisage sur place prime toujours sur cet itinéraire. <button class="z" id="rx" style="margin-top:8px">Effacer l’itinéraire</button></p>`;$('rx').onclick=()=>{efface();$('m').scrollIntoView({block:'start'})}}
  else{const o=[],T=(m,t,f)=>route(R.a,R.b,m,t,f);for(let m=R.mx+1;m<4;m++)if(T(m,R.tk,fer)){o.push(`en acceptant les pistes ${CO[m]}s`);break}if(R.tk&&T(R.mx,false,fer))o.push('en acceptant les téléskis');if(fer.size&&T(R.mx,R.tk,new Set()))o.push('si toutes les fermetures indiquées étaient levées');
   h.innerHTML=`<div class="al"><b>Aucun itinéraire fiable avec ces réglages</b><p>${o.length?`Il en existe un ${o.join(', ou ')}.`:'Demandez à un pisteur ou au personnel des remontées.'}</p></div>`}}
  const ds=S.flatMap(z=>z.g.map(a=>[sm(a),z.l!=null?C.lift:C[z.c],z.l!=null]));$('cl').hidden=!S.length;for(const i of['gl','mk'])$(i).classList.toggle('dim',!!S.length);

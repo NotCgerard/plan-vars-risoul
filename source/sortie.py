@@ -19,14 +19,6 @@ for i,(N,E) in R.items():
     if i==86: # Caribou : la fin réelle du tracé n'est pas connue
         f_=lambda x:x[0]; m=max(z[2] for z in o);o=[(x,y,z*.7) for x,y,z in o]
     T.append([i,[v for x,y,z in o for v in(round(x),round(y),round(z,1))]])
-# tracés 51 et 96 : affichés, sans itinéraire
-for i,k in((51,72),(96,21)):
-    p=G['p'][i];P=W[k]['a'][:1+min(range(len(W[k]['a'])),key=lambda j:math.dist(W[k]['a'][j],en(137)))] if k==21 else W[k]['a'];L=cp(P);S=sum(math.dist(u,v) for u,v in zip(p['pts'],p['pts'][1:]))
-    if math.dist(f(np.array([p['pts'][0]]))[0],P[0])>math.dist(f(np.array([p['pts'][-1]]))[0],P[0]): sg=(S,-S)
-    else: sg=(0,S)
-    c=0;o=[(P[0][0],P[0][1],sg[0])]
-    for u,v in zip(P,P[1:]): c+=math.dist(u,v);o.append((v[0],v[1],sg[0]+sg[1]*c/L))
-    T.append([i,[v for x,y,z in dp(o) for v in(round(x),round(y),round(z,1))]])
 Lf=[[k,[round(v) for q in LG[l['n']] for v in q]] for k,l in enumerate(G['l'])]
 # pistes réelles absentes du plan
 X=[]

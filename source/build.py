@@ -66,7 +66,7 @@ r("else{show(-1);$('it').scrollIntoView({block:'start'})}}","else{show(-1);if(ra
 r("form();calc();if(d?.V){","form();calc();reprend();if(rt>=0)first=false;if(d?.V&&rt<0){")
 import datetime,zoneinfo
 VN=open('/home/claude/pages/VERSION').read().strip();VD=datetime.datetime.now(zoneinfo.ZoneInfo('Europe/Paris')).strftime('%d/%m/%Y à %Hh%M')
-r('<script>\n{\n',f'<p class="w" style="color:var(--mut)">Tracés réels utilisés pour la position : <a href="https://www.openstreetmap.org/copyright">© les contributeurs d’OpenStreetMap</a>, licence ODbL. La position reste sur votre téléphone.</p><p class="w" id="ver" style="padding-bottom:24px;color:var(--mut)">Version {VN}, du {VD}</p>\n<script>\n{{\n')
+r('<script>\n{\n',f'<p class="w" style="color:var(--mut)">Tracés réels utilisés pour la position : <a href="https://www.openstreetmap.org/copyright">© les contributeurs d’OpenStreetMap</a>, licence ODbL. Passages plats et remontées calculés d’après le relief de l’IGN, via Mapterhorn. La position reste sur votre téléphone.</p><p class="w" id="ver" style="padding-bottom:24px;color:var(--mut)">Version {VN}, du {VD}</p>\n<script>\n{{\n')
 open(O+'index.html','w').write(t)
 for n in('barlow','barlow-semi-condensed'):
     for w in((400,500,600) if n=='barlow' else(500,600,700)): shutil.copy(f'/tmp/f/{n}/package/files/{n}-latin-{w}-normal.woff2',O+f'polices/{n}-{w}.woff2')
