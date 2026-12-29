@@ -34,16 +34,46 @@ function croix(bx,libre){let h='';const W=s.clientWidth,H=s.clientHeight,r=V.k<.
   if(!ok.length)continue;const b=([x,y])=>[x-r-2,y-r-2,x+r+2,y+r+2],q=ok.find(t=>libre(b(t)))||(S.length||V.k<.45?null:ok[0]);if(!q)continue;bx.push(b(q));const a=(r*.42).toFixed(1);
   h+=`<g transform="translate(${q[0].toFixed(1)} ${q[1].toFixed(1)})"><circle r="${r}" fill="#fff" stroke="#b3121a" stroke-width="2"/><path d="M-${a}-${a}L${a} ${a}M${a}-${a}L-${a} ${a}" style="stroke:#b3121a;stroke-width:2.500"/></g>`}
  $('fx').innerHTML=h}
+// plein écran : la barre « Secours » reste visible
+const racine=document.documentElement;let auto1=false;
+function plein(x){racine.classList.toggle('plein',x);$('pl').setAttribute('aria-pressed',x);$('pl').setAttribute('aria-label',x?'Quitter le plein écran':'Plein écran');
+ $('pl').innerHTML=`<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.500"><path d="${x?'M8 2v6H2M12 2v6h6M8 18v-6H2M12 18v-6h6':'M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5'}"/></svg>`;
+ if(!x)auto1=false;if(rt>=0)cadre([S[rt]]);else if(S.length)cadre(S);go()}
+$('pl').onclick=()=>plein(!racine.classList.contains('plein'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sd').open&&racine.classList.contains('plein'))plein(false)});
+// mode en route : une étape à la fois, avancée à la main
+let rt=-1,sig='';const RK0='vr-route',signe=()=>S.map(z=>z.k).join('>');
+const memo=()=>{try{rt<0?localStorage.removeItem(RK0):localStorage.setItem(RK0,JSON.stringify({j:jour(),i:rt,s:sig}))}catch{}};
+function demarre(i){rt=i;if($('ta').hidden)$('to').hidden=true;sig=signe();ouv=false;if(!racine.classList.contains('plein')){auto1=true;racine.classList.add('plein')}const a=auto1;plein(true);auto1=a;$('d').hidden=true;sel=-1;$('hi').setAttribute('d','');panneau();cadre([S[rt]]);memo()}
+function arrete(){const a=auto1;rt=-1;memo();panneau();if(a)plein(false);else if(S.length)cadre(S);go()}
+const aller=i=>{if(i<0)return;if(i>=S.length)return arrete();rt=i;memo();panneau();cadre([S[rt]])};
+function etape(){const z=S[rt],e=$('er');$('pn').classList.toggle('rte',rt>=0);racine.classList.toggle('enr',rt>=0);
+ const P=$('rt').children,idx=S.flatMap((q,i)=>q.g.map(()=>i)),n=idx.length;for(let i=0;i<P.length;i++)P[i].setAttribute('opacity',rt<0||idx[i%n]===rt?1:.35);
+ if(rt<0){e.innerHTML='';return}
+ const li=document.querySelectorAll('#ro .st li')[rt],txt=[...li.querySelectorAll('p')].map(p=>p.innerHTML).filter(Boolean),nx=S[rt+1],reste=S.slice(rt).filter(q=>q.l!=null);
+ $('pw').innerHTML=tard(reste)+lia(S.slice(rt));$('cl').textContent='× Arrêter';
+ e.innerHTML=`<div class="eh"><i style="background:${z.l!=null?C.lift:C[z.c]}">${rt+1}</i><div><small>Étape ${rt+1} sur ${S.length}</small><b>${nmS(z)}</b></div></div>${txt.map(t=>`<p>${t}</p>`).join('')}<p class="en">${nx?`Ensuite : <b>${nmS(nx)}</b>`:'Dernière étape avant l’arrivée.'}</p><div class="eb"><button id="ep"${rt?'':' disabled'}>Précédent</button><button id="es">${nx?'Étape suivante':'Terminer'}</button></div><button id="ef">C’est fermé</button>`;
+ $('ep').onclick=()=>aller(rt-1);$('es').onclick=()=>aller(rt+1);$('ef').onclick=fermeici}
+// fermeture constatée en route : nouveau trajet depuis le début de l'étape en cours, pas depuis le départ initial
+function fermeici(){const z=S[rt],av={a:R.a,i:rt},c=z.k;let n=null;if(z.l!=null)n=G.l[z.l].r[0];else{const[p,d]=z.t[0];n=G.p[p].r.find(r=>Math.abs(r[1]-d)<1)?.[0]}
+ if(n&&rt>0)R.a={l:`Début de ${nmS(z)}`,n:[n]};
+ rt=-1;bascule(c);form();calc();if(S.length)demarre(0);else{memo();go()}
+ toast(c,()=>{bascule(c);R.a=av.a;rt=-1;form();calc();if(S.length)demarre(Math.min(av.i,S.length-1))})}
+$('cl').onclick=()=>rt>=0?arrete():efface();
+setInterval(()=>{if(rt>=0)etape()},6e4);
+function reprend(){try{const m=JSON.parse(localStorage.getItem(RK0));if(m?.j===jour()&&S.length&&m.s===signe()&&S[m.i])demarre(m.i)}catch{}}
 let ouv=false;
-function panneau(){const p=$('pn'),plein=$('ro').innerHTML!=='';p.hidden=!plein;$('ri').innerHTML='';if(!plein)return;
+function panneau(){if(rt>=0&&signe()!==sig){rt=-1;memo();if(auto1)racine.classList.remove('plein')}const p=$('pn'),plein=$('ro').innerHTML!=='';p.hidden=!plein;$('ri').innerHTML='';if(!plein){etape();return}
  const L=S.filter(z=>z.l!=null),mx=Math.max(-1,...S.filter(z=>z.c).map(z=>RG[z.c])),der=L.map(z=>G.l[z.l]).sort((a,b)=>a.f<b.f?-1:1)[0],ok=S.length>0;
  const t=ok?`${L.length?`${L.length} remontée${L.length>1?'s':''}`:'Aucune remontée'}${mx>=0?`, ${CO[mx]} au maximum`:''}`:R.w?'Vous y êtes déjà':'Aucun itinéraire fiable';
  p.classList.toggle('ouv',ouv||!ok);$('pt').hidden=!ok;$('cl').hidden=false;$('cl').textContent=ok?'× Quitter l’itinéraire':'× Fermer';$('pt').setAttribute('aria-expanded',ouv||!ok);
  $('ps').innerHTML=`<b>${t}</b>${ok?`<small>${der?`${der.n} ferme à ${hh(der.f)}`:'Trajet uniquement à la descente'}</small>`:''}`;$('pe').textContent=ok?(ouv?'Réduire':'Étapes'):'';
  $('pw').innerHTML=ok?tard(L)+lia(S):'';
  $('pk').innerHTML=S.map((z,i)=>`<button data-e="${i}"><i style="background:${z.l!=null?C.lift:C[z.c]}">${i+1}</i>${nmS(z)}</button>`).join('');
- $('ri').innerHTML=`<b>${t}.</b> <button class="z" id="rv">Voir sur le plan</button>`;$('rv').onclick=()=>$('m').scrollIntoView({block:'start'})}
+ $('ri').innerHTML=`<b>${t}.</b> <button class="z" id="rv">Voir sur le plan</button>`;$('rv').onclick=()=>$('m').scrollIntoView({block:'start'});$('go').hidden=!ok;etape()}
 $('pt').onclick=()=>{ouv=!ouv;panneau();if(!ouv&&S.length)cadre(S);go()};
-let tt;function toast(c){const n=c.split('|')[1].replace('↑',''),x=$('to');$('tm').textContent=`${fer.has(c)?'Fermé':'Rouvert'} : ${n}`;x.hidden=false;clearTimeout(tt);tt=setTimeout(()=>x.hidden=true,8000);
- $('ta').onclick=()=>{bascule(c);gard();form();calc();if(sel>=0)show(sel);x.hidden=true}}
+let tt;function toast(c,ret){const n=c.split('|')[1].replace('↑',''),x=$('to');$('tm').textContent=`${fer.has(c)?'Fermé':'Rouvert'} : ${n}`;x.hidden=false;clearTimeout(tt);tt=setTimeout(()=>x.hidden=true,8000);
+ $('ta').hidden=false;$('ta').onclick=()=>{x.hidden=true;if(ret)return ret();bascule(c);gard();form();calc();if(sel>=0)show(sel)}}
+function dis(t){const x=$('to');$('tm').textContent=t;$('ta').hidden=true;x.hidden=false;clearTimeout(tt);tt=setTimeout(()=>x.hidden=true,6000)}
+$('go').onclick=()=>demarre(0);
 $('sos').onclick=()=>$('sd').showModal();$('sx').onclick=()=>$('sd').close();$('sd').onclick=e=>{if(e.target===$('sd'))$('sd').close()};
