@@ -16,7 +16,8 @@ function bandeau(){const b=$('bu'),v=vieux();$('et').classList.toggle('al',v);
   const n=Object.values(E.e).filter(x=>x[0]==='P').length;if(!v&&n)h+=`<p>${n>1?`${n} ouvertures prévues, pas encore confirmées`:"1 ouverture prévue, pas encore confirmée"} par les stations.</p>`;
   h+='<p>C’est l’heure de lecture : une station peut ne pas avoir encore signalé un changement.</p>';
   if(Object.values(E.li||{}).some(x=>x&&x!=='O'&&x!=='P'))h+='<p><b>Liaison Vars – Risoul annoncée fermée.</b></p>'}
- b.innerHTML=h+(msg?`<p>${msg}</p>`:'');$('ac').textContent=enc?'Lecture en cours…':'Actualiser les fermetures';$('ac').disabled=enc}
+ b.innerHTML=h+(msg?`<p>${msg}</p>`:'');$('ac').textContent=enc?'Lecture en cours…':'Actualiser les fermetures';$('ac').disabled=enc;leg()}
+const leg=()=>{const v=vieux(),l=$('lg');l.className=v?'al':'';l.innerHTML='<svg width="20" height="20" viewBox="-10 -10 20 20"><circle r="8.500" fill="#fff" stroke="#b3121a" stroke-width="2"/><path d="M-3.800-3.800L3.800 3.800M3.800-3.800L-3.800 3.800" stroke="#b3121a" stroke-width="2.500"/></svg><span>'+(!E?'Fermé au 28 décembre. Vérifiez les ouvertures.':v?`Fermé ${esc(quand(E.st.Vars?.maj||E.st.Risoul?.maj).t.replace(/^/,'le '))}. Liste périmée.`:`Fermé. Bulletin lu ${esc(quand([E.st.Vars.maj,E.st.Risoul.maj].sort()[0]).t)}.`)+'</span>'};
 const valide=e=>e?.v===1&&e.st&&e.e&&typeof e.e==='object'&&Object.values(e.st).every(x=>!isNaN(new Date(x.maj)))&&Object.values(e.e).every(x=>Array.isArray(x)&&'OPF'.includes(x[0]));
 const net=e=>{for(const k in e.e)e.e[k]=e.e[k].map(esc);return e};
 function redess(){form();calc();if(sel>=0)show(sel)}
