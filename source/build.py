@@ -16,6 +16,15 @@ r("$('lt').innerHTML=['Vars'","const tabl=()=>$('lt').innerHTML=['Vars'"); r("</
 # état avant la construction des fiches : G et B doivent exister
 r("const N=[];","const N=[];const txl=l=>N.find(o=>o.li===G.l.indexOf(l));",1)
 r("let first=true;const start=",open('bulletin.js').read()+"\nlet first=true;const start=")
+# chapitres dépliables
+def pli(m):
+    ti=m[2]; k=re.sub(r'\W+','-',ti.lower()).strip('-')
+    return f'{m[1]}<details class="ch" data-ch="{k}"{" open" if ti=="Itinéraire" else ""}><summary><h2>{ti}</h2></summary>{m[3]}</details></section>'
+t,n=re.subn(r'(<section class="w"[^>]*>)<h2>([^<]*)</h2>(.*?)</section>',pli,t,flags=re.S);assert n==6,n
+r('<div id="ret"><div class="w"><div><h2>Ne ratez pas la liaison</h2>','<div id="ret"><details class="ch" data-ch="liaison" open><summary class="s"><h2>Ne ratez pas la liaison</h2></summary><div class="w"><div>')
+i=t.index('<h3>Rentrer à Risoul</h3>');j=t.index('</div></div></div>',i);t=t[:j]+'</div></div></details></div>'+t[j+18:]
+t=t.replace('</head>','</head>',1)
+r('#et small{','.ch>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px}.ch>summary::-webkit-details-marker{display:none}.ch>summary h2{margin:0}.ch>summary::after{content:"";flex:none;width:11px;height:11px;margin-right:6px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-3px,-3px)}.ch[open]>summary::after{transform:rotate(-135deg) translate(-3px,-3px)}section.w:has(>.ch){padding-block:6px!important;border-top:1px solid var(--line)}section.w>.ch[open]{padding-bottom:18px}#ret .s{max-width:1240px;margin:0 auto;padding:10px 16px;box-sizing:border-box}#ret .w{padding-top:0!important}#et small{')
 import datetime,zoneinfo
 VN=open('/home/claude/pages/VERSION').read().strip();VD=datetime.datetime.now(zoneinfo.ZoneInfo('Europe/Paris')).strftime('%d/%m/%Y à %Hh%M')
 r('<script>\n{\n',f'<p class="w" id="ver" style="padding-bottom:24px;color:var(--mut)">Version {VN}, du {VD}</p>\n<script>\n{{\n')
