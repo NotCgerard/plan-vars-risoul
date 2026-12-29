@@ -1,0 +1,40 @@
+name: Bulletins et site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # Heure UTC : de 8h07 à 17h37 en hiver (heure de Paris), toutes les 30 minutes
+    - cron: '7,37 7-16 * * *'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.dep.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - id: conf
+        uses: actions/configure-pages@v6
+      - name: Test de l'analyseur
+        run: node robot/test.mjs
+      - name: Lecture des bulletins
+        env:
+          SITE: ${{ steps.conf.outputs.base_url }}
+        run: node robot/lire.mjs
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: dep
+        uses: actions/deploy-pages@v5

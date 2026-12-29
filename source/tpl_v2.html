@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan Vars Risoul 2026-2027</title>
+<meta name="claude:search" content="Plan de ski interactif et non officiel de Vars et Risoul (La Forêt Blanche), hiver 2026-2027. On zoome, on filtre et on cherche les pistes par couleur, les remontées avec leurs altitudes et horaires, les restaurants d'altitude et les aires de pique-nique. Carte blanche avec tracés colorés, pastilles jaunes et violettes. Autres noms : plan des pistes, carte du domaine skiable.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10151b);--ink:light-dark(#14202b,#eef2f5);--mut:light-dark(#4d5a66,#a9b5c0);--line:light-dark(#d5d9dc,#33404b);--resto:#ffc21a;--pic:#6d28c9;--link:light-dark(#0a55b5,#8fc0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.n{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0}h2{font-size:30px;line-height:1.1;margin:0 0 6px}h3{font-size:20px;line-height:1.2;margin:0}
+p{margin:0 0 10px;max-width:68ch}a{color:var(--link)}
+.w{max-width:1240px;margin:auto;padding-inline:16px}section{padding-block:34px}
+button,input{font-size:16px;min-height:44px;color:inherit}button{cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid #0a7cff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding-block:18px 12px}header p{margin:6px 0 0;color:var(--mut)}
+.row{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 10px;max-width:1240px;margin:auto}.row button{flex:none}
+.f{border:1px solid var(--line);background:none;border-radius:22px;padding:0 14px 0 10px;display:flex;align-items:center;gap:8px}
+.f i{width:20px;height:8px;border-radius:4px;background:var(--c)}.f i.d{width:18px;height:18px;border-radius:9px}
+.f[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.z{border:0;background:light-dark(#14202b,#eef2f5);color:light-dark(#fff,#10151b);border-radius:6px;padding:0 14px}
+#q{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:0 14px}
+#res{position:absolute;z-index:5;inset-inline:16px;top:48px;background:var(--bg);border:1px solid var(--line);border-radius:6px;max-height:300px;overflow:auto;box-shadow:0 8px 24px #0004}
+#res button{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;text-align:left;padding:4px 14px}#res small{color:var(--mut);font:400 14px Barlow,sans-serif}
+#m{position:relative;height:clamp(380px,62vh,680px);background:#fff;color:#14202b;border-block:1px solid var(--line);overflow:hidden}
+#s{width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#s text{font-family:"Barlow Semi Condensed",sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+#s path{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+#zz{position:absolute;right:12px;top:12px;display:grid;gap:6px}#zz button{width:44px;background:#fff;color:#14202b;border:1px solid #9aa5ae;border-radius:6px;font-size:24px;line-height:1}
+#d{position:absolute;left:12px;right:12px;bottom:12px;max-width:440px;background:#14202b;color:#fff;border-radius:8px;padding:14px 52px 14px 16px;box-shadow:0 6px 20px #0005}
+#d p{margin:4px 0 0;font-size:15px}#d a{color:#ffd65c}#d button{position:absolute;right:4px;top:4px;width:44px;background:none;border:0;color:#fff;font-size:24px}
+</style>
+<header class="w"><h1>Plan Vars – Risoul, hiver 2026-2027</h1><p>Version personnelle non officielle, redessinée d’après les plans 2026-2027 des deux stations.</p></header>
+<div class="w" style="position:relative;padding-bottom:8px"><input id="q" type="search" autocomplete="off" placeholder="Chercher une piste, une remontée, un restaurant" aria-label="Chercher sur le plan"><div id="res" hidden></div></div>
+<div class="row" id="flt" aria-label="Filtres"></div>
+<div id="m"><svg id="s" role="application" aria-label="Plan interactif du domaine"></svg><div id="zz"><button id="zi" aria-label="Zoomer">+</button><button id="zo" aria-label="Dézoomer">−</button></div><div id="d" aria-live="polite" hidden></div></div>
+<div class="row" id="sec" style="padding-top:10px" aria-label="Secteurs"></div>
+<style>
+#ret{background:#d81f26;color:#fff}#ret .w{display:grid;gap:18px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));padding-block:26px}#ret h2{color:#fff}#ret p a{text-decoration:underline}
+#ret dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:2px 16px;font-size:18px;align-content:start}#ret dd{margin:0;font-weight:600}#ret a{color:#fff}
+</style>
+<div id="ret"><div class="w"><div><h2>Ne ratez pas la liaison</h2><p>Gardez de la marge : une remontée peut fermer plus tôt à cause du vent ou de la météo. Vérifiez les <a href="https://bulletin.lumiplan.pro/displayAllNoMarge.php?pays=france&region=alpes&station=vars&pdf=true">ouvertures à Vars</a> et <a href="https://bulletin.lumiplan.pro/displayAllNoMarge.php?pays=france&region=alpes&station=risoul&pdf=true">à Risoul</a> le matin même.</p><p>Secours pistes : Risoul <a href="tel:+33492462957">04 92 46 29 57</a>, Vars <a href="tel:+33492465814">04 92 46 58 14</a>. Urgences : <a href="tel:112">112</a>.</p></div>
+<div><h3>Rentrer à Vars</h3><p>Horaires de fermeture au bulletin</p><dl><dt>R5 Plate de la Nonne</dt><dd>16h30</dd><dt>R7 Razis</dt><dd>16h30</dd></dl><p style="margin-top:8px">Aucun « dernier retour conseillé » trouvé dans ce sens pour 2026-2027. Ne visez pas la dernière minute.</p></div>
+<div><h3>Rentrer à Risoul</h3><p>Derniers passages conseillés par le plan officiel</p><dl><dt>Mayt et Vars Speed Master</dt><dd>16h00</dd><dt>Peyrol</dt><dd>16h20</dd><dt>Razis</dt><dd>16h30</dd></dl></div></div></div>
+<style>
+.l{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:0 32px;margin-top:16px}.l article{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:34px 1fr;gap:4px 12px;align-content:start}
+.l p{margin:4px 0 0;font-size:15.5px}.l button{justify-self:start;background:none;border:1px solid var(--line);border-radius:6px;padding:0 14px;margin-top:8px}
+.p{width:34px;height:34px;border-radius:17px;background:var(--c);display:grid;place-items:center}.p svg{width:20px;height:20px}
+</style>
+<section class="w"><h2>Restaurants sur les pistes</h2><p>Position d’après le plan officiel. Appelez avant de compter dessus : les horaires viennent des établissements.</p><div class="l" id="lr"></div></section>
+<section class="w" style="padding-top:0"><h2>Aires de pique-nique</h2><p>19 emplacements figurent sur le plan officiel. Vars Les Claux a aussi une salle hors-sac, à l’office de tourisme.</p><div class="l" id="lp"></div></section>
+<style>.v{columns:2 330px;column-gap:40px;padding:0;margin:14px 0 0;list-style:none}.v li{break-inside:avoid;border-top:1px solid var(--line);padding:9px 0}.v b{font-family:"Barlow Semi Condensed",sans-serif;font-size:18px}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 6px;border-top:1px solid var(--line)}td:nth-child(n+2),th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}@media(max-width:600px){#lt{font-size:14px}#lt td,#lt th{padding-inline:3px}}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px 40px;margin-top:14px}</style>
+<section class="w" style="padding-top:0"><h2>Autres restaurants, Vars les Claux et col</h2><p>Au village, d’après le guide « Coup de food » hiver 2026-2027. Ils ne sont pas placés sur le plan.</p><ul class="v" id="lv"></ul></section>
+<section class="w" style="padding-top:0"><h2>Altitudes et horaires des remontées</h2><p>Horaires relevés dans les bulletins des stations le 28 décembre 2026. Ils changent selon la météo et la saison. Le signe ≈ marque une altitude sur laquelle les sources divergent de plus de 10 m.</p><div class="two" id="lt"></div></section>
+<style>#fia li{margin-bottom:8px;max-width:75ch}#fia ul{padding-left:20px}</style>
+<section class="w" id="fia" style="padding-top:0"><h2>Ce qui est sûr, ce qui l’est moins</h2><ul>
+<li><b>Vérifié deux fois :</b> tracés superposés au plan officiel, couleurs recoupées avec les bulletins, pictogrammes relevés un à un. Quand un nom ou un pictogramme cache le trait, la courbe est reconstituée.</li>
+<li><b>Couleurs connues par le plan seul :</b> Le Pré, Sagnettes, Myrtilles, Chamois, Alpuel, Eyrette, Médiane et Col Chérine ne figurent pas sous ce nom dans les bulletins.</li>
+<li><b>Au 28 décembre 2026 :</b> téléski R12 limité au pylône 5, partie haute de Plate de la Nonne réservée aux clubs, enneigement faible à Fontbonne et à Clos des Alpes. Cela change chaque jour.</li>
+<li><b>Vue panoramique, pas une carte à l’échelle :</b> comme sur les plans officiels, les distances et les orientations sont déformées. Elle ne sert pas au hors-piste.</li>
+<li><b>Altitudes :</b> fiez-vous aux chiffres, pas à la hauteur sur le dessin. Ceux des gares viennent de remontees-mecaniques.net et de skiresort.fr, deux sites spécialisés mais non officiels. Ceux des sommets viennent du plan officiel. Le sommet de Clos Chardon y est à 2 535 m, contre 2 557 m ailleurs.</li>
+<li><b>Montagnes grises :</b> simple décor, sans valeur de repère.</li>
+<li><b>Couleurs qui divergent :</b> le bulletin classe Chemin des Cassettes et Mélèzes en bleu, la couleur reprise ici. Le plan dessine le premier en vert, et le haut du second en rouge.</li>
+<li><b>Peynier :</b> aucun restaurant n’y figure sur le plan 2026-2027. Les Balcons de Peynier apparaissent encore en ligne, parfois comme fermés.</li>
+<li><b>Restaurants :</b> le plan montre l’emplacement, pas le nom. Ils ont été associés d’après les adresses et les accès publiés. Le Pra Rond est le moins certain. Deux pictogrammes vers le col de Vars, hors pistes, ne sont pas repris. Rien ne distingue Le Tétras du K2, voisins.</li>
+<li><b>Absent de la carte :</b> les tapis et téléskis débutants (Claux, Écrins, Jardin G2, R17, R18), les stades, les snowparks et les pistes du bulletin sans nom sur le plan, comme Perdrix ou Pra Mouton.</li></ul>
+<p><b>Documents officiels :</b> <a href="https://www.vars.com/app/uploads/vars/2026/10/Vars-Risoul-Fond2027BD.pdf">plan de Vars</a>, <a href="https://files.ublo.app/production/LBM%20RISOUL/Plans/26-27/RIS_plan-des-pistes_H2026-27.pdf">plan de Risoul</a>, <a href="https://bulletin.lumiplan.pro/displayAllNoMarge.php?pays=france&region=alpes&station=vars&pdf=true">ouvertures à Vars</a>, <a href="https://bulletin.lumiplan.pro/displayAllNoMarge.php?pays=france&region=alpes&station=risoul&pdf=true">ouvertures à Risoul</a>, <a href="https://www.vars.com/app/uploads/vars/2026/12/WEB-Coup-de-food-hiver-2026-2027.pdf">restaurants de Vars</a>, <a href="https://risoul.labellemontagne.com/fr/services/bars-et-restaurants/">restaurants de Risoul</a>. <b>Altitudes :</b> <a href="https://www.remontees-mecaniques.net/bdd/station-risoul-42.html">remontees-mecaniques.net</a>, <a href="https://www.skiresort.fr/domaine-skiable/vars-risoul-la-foret-blanche/remontees-mecaniques/">skiresort.fr</a>.</p></section>
+<script>
+{
+const G=/*GEO*/;
+const T=n=>n?`<a href="tel:+33${n.replace(/ /g,'').slice(1)}">${n}</a>`:'';
+// restaurants : x, y, nom, lieu, infos, téléphone
+const RE=[
+[483.5,401,'Le Barjo','Vars · pied des téléskis de Crévoux','Le midi tous les jours, jusqu’au 11 avril 2027. Le soir jeudi et samedi, sur réservation.','04 92 46 56 77'],
+[578,456,'Le Chal’heureux','Vars · piste des Heureux','Midi et soir, jusqu’au 11 avril 2027. Le soir, accès en motoneige sur réservation.','09 67 74 59 08'],
+[751.5,582,'L’Horizon','Vars · lac de Peyrol, sommet du télésiège de Sainte-Marie','Absent du guide des restaurants 2026-2027. Son site annonce 9h–17h de mi-décembre à fin avril, sans préciser l’année. Appelez avant d’y aller.','04 92 46 50 50'],
+[504.5,786,'Skitchen','Vars Sainte-Marie · pied du télésiège de Sainte-Marie, hôtel 16-150','Déjeuner de 12h30 à 14h30, dîner de 19h30 à 21h30, jusqu’au 11 avril 2027.','04 92 46 54 72'],
+[329,780,'Restaurant non nommé','Vars Sainte-Marie · pied du télésiège du Bois Noir','Le pictogramme figure sur le plan, sans nom.',''],
+[1076.6,399,'Le Panoramique','Risoul · sommet du R5 Plate de la Nonne','Horaires non trouvés.','06 13 77 51 64'],
+[1164,390.5,'Le Pra Rond','Risoul · par la piste Saluces, depuis la Plate ou Clos Chardon','Tables avec braseros. Horaires non trouvés.','06 43 62 20 68'],
+[1239.5,397.6,'Le Valbelle','Risoul · col de Valbelle, 2 200 m, par la piste des Florins','Tous les jours, jusqu’au 11 avril 2027.','06 16 68 85 47'],
+[1310,557,'Le Tétras','Risoul · 2 100 m, par le R2 Clos du Vallon ou le R5','Self le midi. Tous les jours de 9h à 17h, du 5 décembre au 11 avril.','04 92 46 09 83'],
+[1322,557,'Le K2','Risoul · à côté du Tétras, par le R2 Clos du Vallon ou le R5','Horaires non trouvés.','06 13 40 80 77'],
+[1442,584.5,'Le Clos Fournier','Risoul · sommet du R1 Télépulsé','Tous les jours de 9h à 17h, toute la saison d’hiver.','06 71 83 93 17'],
+[1679,384,'L’Auberge de l’Homme de Pierre','Risoul · sommet du R3, 2 361 m','Horaires contradictoires : 9h–16h selon la station, 9h30–16h30 selon le site du tourisme régional. Venez avant 16h. Annoncée jusqu’au 6 avril 2027. Accès à ski ou à pied par le télésiège.','06 85 83 76 70']];
+const PI=[
+[64.5,447,'Lac de Peynier','Vars · près du sommet, sur l’itinéraire de ski de rando n° 5'],
+[230,460,'Le Fournet','Vars les Claux · bas de la luge du Caribou (luge annoncée fermée pour la saison)'],
+[484.5,315.7,'Sommet de l’Eyssina','Vars · près de l’arrivée des Escondus et du téléski Eyssina'],
+[812,225,'Sommet du Vars Speed Master','Vars · sous le pic de Chabrières, le point le plus haut'],
+[630,370,'Piste Clapier','Vars · au-dessus du carrefour des pistes'],
+[590.6,386,'Lac de Crévoux','Vars · bord de la retenue, près de Serre Banet'],
+[502,401,'Pied des téléskis de Crévoux','Vars · à côté du Barjo'],
+[566.5,403,'Sommet du télémix de Chabrières','Vars · nouveauté 2026-2027 : aire avec tables, hamac géant et logo Vars'],
+[877.7,391,'Sommet de la Mayt','Vars · arrivée du télésiège'],
+[771,582,'Lac de Peyrol','Vars · sommet du télésiège de Sainte-Marie'],
+[941,395.5,'Sommet de Peyrol','Vars · près du col des Saluces'],
+[1061,530.6,'Bas du vallon','Entre Vars et Risoul · bas des pistes Vallon, Éterlou et Alpet'],
+[1099,399,'Sommet de la Plate de la Nonne','Risoul · arrivée du R5, près du Panoramique'],
+[1176.5,403,'Razis','Risoul · sous le télésiège, près du Pra Rond'],
+[1262,397.7,'Col de Valbelle','Risoul · près du restaurant Le Valbelle'],
+[1496,452,'Boardercross et airbag','Risoul · pictogramme de barbecue juste à côté'],
+[1444,469,'Sommet du Pré du Bois','Risoul · arrivée du R8'],
+[1526.5,504,'Label’aire','Risoul · petit lac, près de la piste Chardons'],
+[1451.6,584.5,'Espace débutants','Risoul · sommet du R1 Télépulsé, près du Clos Fournier']];
+const VI=[['Le Relax 1850','Point Show, accès direct à skis. 7h30–22h30.','04 92 50 54 46'],['L’Après Ski','127 cours Rohner, face au Point Show. Non-stop midi et soir.','04 92 22 31 29'],['Les Escondus','Point Show, 50 cours Rohner. Midi et soir.','04 92 46 67 00'],['Le Bistrot de Vars','Centre Vars, cours Fontanarosa. Midi et soir.','04 92 23 61 17'],['L’Écrin','128 cours Fontanarosa. Cuisine de 11h à 17h.','06 42 19 71 44'],['Le Flocon','381 cours Guy Seradour. Midi et soir.','04 92 21 35 12'],['La Marmotte 2.0','Immeuble Le Seignon. Midi et soir.','04 92 46 51 34'],['La Table de Vars','20b allée Journod. Horaires non précisés.','04 93 23 26 13'],['Le 1854','29 allée Zendel. Le soir.','06 86 26 27 82'],['Pizza Rocky','Immeuble Le Seignon. Le soir dès 19h.','04 13 38 53 88'],['Le Refuge Napoléon','Col de Vars, hors des pistes. Midi et soir.','04 92 46 50 00'],['Vars Coquillages','144 cours Yves Brayer. Le soir dès 17h.','04 92 48 57 62']];
+const PL=[[285,522,'Vars les Claux 1 850 m',1],[430,812,'Vars Sainte-Marie 1 650 m',1],[1395,662,'Risoul 1850',1],[955,340,'Col des Saluces ≈ 2 440 m'],[1255,376,'Col de Valbelle'],[868,196,'Pic de Chabrières 2 750 m'],[1390,366,'Peyrefolle 2 457 m'],[1680,360,'L’Homme de Pierre 2 361 m'],[108,462,'Peynier 2 273 m'],[690,240,'Col de Crévoux 2 530 m'],[1122,236,'2 535 m'],[765,612,'Lac de Peyrol']];
+// altitudes des gares : bas, haut, 1 si les sources divergent de plus de 10 m
+const A={'Télémix de Chabrières':[1860,2213],'Mayt':[1860,2472,1],'Escondus':[1862,2229],'Sibières':[1896,2257],'Écrins':[1880,1947],'Eyssina':[2150,2256],'Crévoux 1 et 2':[2130,2360],'Vars Speed Master':[2210,2732],'Fontbonne':[1884,1970],'Peynier':[1785,2263],'Plans':[1785,1937],'Bois Noir':[1676,2262],'Sainte-Marie':[1634,2148],'Peyrol':[2143,2533],'R1 Télépulsé':[1850,1911],'R2 Clos du Vallon':[1881,2038,1],'R3 Homme de Pierre':[1876,2372],'R4 Mélézet':[1850,2169,1],'R5 Plate de la Nonne':[1995,2551],'R6 Peyrefolle':[2027,2457],'R7 Razis':[2190,2530,1],'R8 Pré du Bois':[1850,2222,1],'R9 Clos Chardon':[2200,2557,1],'R12 Mélézet':[1860,2158,1],'R13 Orée du Bois':[1830,1914],'R14 Pélinche':[1851,2004],'R15 Combals':[2029,2367],'R16 Bergerie':[2265,2520]};
+const mt=n=>`${Math.floor(n/1000)}\u00a0${String(n%1000).padStart(3,'0')}\u00a0m`,ca=a=>a[2]?'≈\u00a0':'';
+const near={'Le Barjo':2130,'L’Horizon':2148,'Le Panoramique':2551,'Le Clos Fournier':1911,'Sommet de l’Eyssina':2256,'Sommet du Vars Speed Master':2732,'Pied des téléskis de Crévoux':2130,'Sommet du télémix de Chabrières':2213,'Sommet de la Mayt':2472,'Lac de Peyrol':2148,'Sommet de Peyrol':2533,'Sommet de la Plate de la Nonne':2551,'Sommet du Pré du Bois':2222,'Espace débutants':1911};
+const nr=n=>near[n]?`Environ ${mt(Math.round(near[n]/10)*10)}, d’après la gare voisine.`:'';
+const C={alt:'#006b73',verte:'#0f8f3d',bleue:'#0a62d0',rouge:'#e0202b',noire:'#111',lift:'#5b6670',resto:'#ffc21a',pic:'#6d28c9'};
+const IC={resto:'<path d="M6 2v6a2.5 2.5 0 0 0 5 0V2M8.500 2v16M15 18v-7M15 2c-2.500 1-3 4-3 9h3z" stroke="#14202b" stroke-width="1.500" fill="none" stroke-linecap="round"/>',pic:'<path d="M4 6h12M1.500 11h17M7 6 4 16M13 6l3 10" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>'};
+const $=i=>document.getElementById(i),s=$('s'),esc=t=>t;
+const hm=t=>t.replace(/^0/,'').replace(':','h');
+const N=[];
+G.p.forEach(p=>N.push({k:p.c,n:p.n||'Liaison',st:p.s,pts:p.pts,sub:p.n?`Piste ${p.c} · ${p.s}`:`Tronçon ${p.c==='bleue'?'bleu':p.c==='verte'?'vert':'rouge'} sans nom sur le plan · ${p.s}`,u:!p.n}));
+G.l.forEach(l=>N.push({k:'lift',n:l.n,st:l.s,pts:l.pts,sub:`${l.t[0].toUpperCase()+l.t.slice(1)} · ${l.s}`,alt:A[l.n],tx:`De ${ca(A[l.n])}${mt(A[l.n][0])} à ${ca(A[l.n])}${mt(A[l.n][1])}, soit ${A[l.n][1]-A[l.n][0]} m de dénivelé.<br>${hm(l.o)} à ${hm(l.f)} (bulletin du 28 décembre 2026)${l.n==='R16 Bergerie'?'<br>Attention : dessiné à côté du sommet du R5, son départ est en réalité près de 290 m plus bas.':''}`}));
+RE.forEach(r=>N.push({k:'resto',n:r[2],pts:[[r[0],r[1]-98]],sub:r[1+2],tx:[nr(r[2]),r[4]].filter(Boolean).join(' '),tel:r[5]}));
+PI.forEach(r=>N.push({k:'pic',n:r[2],pts:[[r[0],r[1]-98]],sub:r[3],tx:nr(r[2])}));
+const sm=a=>{if(a.length<3)return'M'+a.map(p=>p.join()).join('L');let o='M'+a[0].join();for(let i=1;i<a.length-1;i++){const p=a[i],q=a[i+1],e=i===a.length-2?q:[(p[0]+q[0])/2,(p[1]+q[1])/2];o+=`Q${p.join()} ${e.map(v=>+v.toFixed(1)).join()}`}return o};
+const mid=a=>{let L=0,d=[];for(let i=1;i<a.length;i++){d.push(Math.hypot(a[i][0]-a[i-1][0],a[i][1]-a[i-1][1]));L+=d[i-1]}let t=L/2;for(let i=0;i<d.length;i++){if(t<=d[i]){const f=t/(d[i]||1);return[a[i][0]+(a[i+1][0]-a[i][0])*f,a[i][1]+(a[i+1][1]-a[i][1])*f,L]}t-=d[i]}return[...a[0],L]};
+const ln=N.filter(o=>o.pts.length>1),pt=N.filter(o=>o.pts.length<2);
+// relief : silhouettes simples, dessinées pour ce plan
+const bg='<rect x="-3000" y="-3000" width="8000" height="8000" fill="#fff"/><path d="M-900 200 -300 90 0 190 130 60 260 10 380 90 560 60 700 90 850 20 1000 70 1190 -20 1340 130 1500 170 1700 130 1840 90 2000 190 2900 120V1500H-900z" style="fill:#e9ecea"/><path d="M-900 480 -200 400 40 366 100 368 200 310 330 230 440 175 555 205 700 158 812 116 900 108 970 140 1040 170 1122 138 1200 220 1262 292 1330 288 1395 276 1480 300 1560 300 1675 278 1760 300 1880 380 2900 500V1500H-900z" style="fill:#fff"/><ellipse cx="558" cy="292" rx="16" ry="5" fill="#8fdcea"/><ellipse cx="757" cy="497" rx="19" ry="7" fill="#8fdcea"/><ellipse cx="87" cy="356" rx="14" ry="5" fill="#8fdcea"/><ellipse cx="1518" cy="411" rx="7" ry="3" fill="#8fdcea"/>';
+s.innerHTML=`<g id="g">${bg}<g id="gl">${ln.map(o=>{const i=N.indexOf(o),d=sm(o.pts),L=o.k==='lift';return`<g data-i="${i}" data-k="${o.k}">${L?`<path d="${d}" stroke="#fff" stroke-width="6"/><path d="${d}" stroke="${C.lift}" stroke-width="2.200"/><path d="${d}" stroke="${C.lift}" stroke-width="6" stroke-dasharray=".1 13"/>`:`<path d="${d}" stroke="${C[o.k]}" stroke-width="3.200" class="t"/>`}<path d="${d}" stroke="transparent" stroke-width="20"/></g>`}).join('')}</g><path id="hi" stroke="#ff9d00" stroke-width="9" opacity=".65" style="pointer-events:none"/></g><g id="lb"></g><g id="mk">${pt.map(o=>`<g data-i="${N.indexOf(o)}" data-k="${o.k}" style="cursor:pointer"><circle r="15" fill="${C[o.k]}" stroke="#fff" stroke-width="2.500"/><g transform="translate(-10 -10)">${IC[o.k]}</g><circle r="22" fill="transparent"/></g>`).join('')}</g>`;
+const g=$('g'),lb=$('lb'),mk=[...$('mk').children];
+const off=new Set();let V={x:900,y:360,k:.6},sel=-1,raf=0;
+const X=x=>(x-V.x)*V.k+s.clientWidth/2,Y=y=>(y-V.y)*V.k+s.clientHeight/2;
+const LA=ln.filter(o=>o.alt).sort((a,b)=>b.alt[1]-a.alt[1]);
+const LM=ln.map(o=>({o,m:mid(o.pts)})).filter(a=>!a.o.u).sort((a,b)=>(b.o.k==='lift')-(a.o.k==='lift')||b.m[2]-a.m[2]);
+const cv=document.createElement('canvas').getContext('2d');cv.font='600 14px "Barlow Semi Condensed",sans-serif';
+function draw(){raf=0;const W=s.clientWidth,H=s.clientHeight;V.k=Math.min(8,Math.max(Math.min(W/1900,.3),V.k));V.x=Math.min(1900,Math.max(20,V.x));V.y=Math.min(740,Math.max(60,V.y));
+ g.setAttribute('transform',`translate(${W/2-V.x*V.k} ${H/2-V.y*V.k}) scale(${V.k})`);
+ const z=Math.min(1,Math.max(.42,V.k/1.500)),bx=[],hit=(a)=>bx.some(b=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]);
+ pt.forEach((o,i)=>{const x=X(o.pts[0][0]),y=Y(o.pts[0][1]),e=mk[i],q=N.indexOf(o)===sel?1.25:z;e.setAttribute('transform',`translate(${x} ${y}) scale(${q})`);e.style.display=off.has(o.k)?'none':'';if(!off.has(o.k))bx.push([x-14*z,y-14*z,x+14*z,y+14*z])});
+ let h='';const put=(x,y,t,fs,c,w,force,ds=[0,-15,15,-28,28])=>{if(x<-80||y<-20||x>W+80||y>H+20)return;const tw=cv.measureText(t).width*fs/14+6;for(const dy of ds){const b=[x-tw/2,y+dy-fs*.6,x+tw/2,y+dy+fs*.55];if(force||!hit(b)){bx.push(b);h+=`<text x="${x.toFixed(1)}" y="${(y+dy+fs*.33).toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="${w}" fill="${c}">${t}</text>`;return}}};
+ PL.forEach(p=>{if(p[3])put(X(p[0]),Y(p[1]-98),p[2],V.k<.4?13:19,'#14202b',700,V.k>=.4)});
+ if(V.k>.9)pt.forEach(o=>{if(!off.has(o.k)&&(o.k==='resto'||V.k>1.700))put(X(o.pts[0][0]),Y(o.pts[0][1])+15*z+10,o.n,14,o.k==='resto'?'#7a4b00':'#5a1fae',700)});
+ if(V.k>.55&&!off.has('alt'))for(const e of V.k>.8?[1,0]:[1])LA.forEach(o=>{if(!o.alt||off.has('lift'))return;const q=e?o.pts[o.pts.length-1]:o.pts[0];put(X(q[0]),Y(q[1])+(e?-13:14),ca(o.alt)+mt(o.alt[e]),13,C.alt,700,false,[0,e?-13:13])});
+ if(V.k>.55)PL.forEach(p=>{if(!p[3])put(X(p[0]),Y(p[1]-98),p[2],13,'#4d5a66',600)});
+ if(V.k>.8)LM.forEach(({o,m})=>{if(off.has(o.k)||(o.k!=='lift'&&m[2]*V.k<45))return;put(X(m[0]),Y(m[1]),o.n,o.k==='lift'?14:13.500,o.k==='lift'?'#3b454e':C[o.k],o.k==='lift'?700:600)});
+ lb.innerHTML=h;
+ for(const e of $('gl').children)e.style.display=off.has(e.dataset.k)?'none':'';
+ $('gl').querySelectorAll('.t').forEach(e=>e.setAttribute('stroke-width',V.k<.4?1.800:3.400));
+}
+const go=()=>raf||(raf=requestAnimationFrame(draw));
+function zoom(f,px,py){const W=s.clientWidth/2,H=s.clientHeight/2;px??=W;py??=H;const k0=V.k,k=Math.min(8,Math.max(.18,k0*f));V.x+=(px-W)*(1/k0-1/k);V.y+=(py-H)*(1/k0-1/k);V.k=k;go()}
+function fit(a){const [x0,y0,x1,y1]=a;V={x:(x0+x1)/2,y:(y0+y1)/2-98,k:Math.min(s.clientWidth/(x1-x0),s.clientHeight/(y1-y0))};go()}
+function show(i,fly){sel=i;const o=N[i],d=$('d');if(!o){d.hidden=true;$('hi').setAttribute('d','');go();return}
+ off.delete(o.k);chips();$('hi').setAttribute('d',o.pts.length>1?sm(o.pts):'');
+ d.innerHTML=`<h3>${o.n}</h3><p>${o.sub}</p>${o.tx?`<p>${o.tx}</p>`:''}${o.tel?`<p>${T(o.tel)}</p>`:''}<button id="dx" aria-label="Fermer">×</button>`;d.hidden=false;$('dx').onclick=()=>show(-1);
+ if(fly){const m=o.pts.length>1?mid(o.pts):[...o.pts[0],0];V={x:m[0],y:m[1]+30,k:m[2]?Math.min(2.200,Math.max(.9,s.clientWidth/(m[2]+80))):2.200}}go()}
+const F=[['resto','Restaurants'],['pic','Pique-nique'],['lift','Remontées'],['alt','Altitudes'],['verte','Vertes'],['bleue','Bleues'],['rouge','Rouges'],['noire','Noires']];
+$('flt').innerHTML=F.map(([k,t])=>`<button class="f" data-k="${k}" style="--c:${k==='noire'?'light-dark(#111,#fff)':C[k]}"><i class="${k==='resto'||k==='pic'?'d':''}"></i>${t}</button>`).join('');
+function chips(){for(const b of $('flt').children)b.setAttribute('aria-pressed',!off.has(b.dataset.k))}chips();
+$('flt').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;off.has(k)?off.delete(k):off.add(k);chips();go()};
+const SE=[['Tout',[30,160,1880,830]],['Vars les Claux',[170,330,560,620]],['Crévoux, Chabrières',[460,220,860,480]],['Peynier, Bois Noir',[60,440,400,800]],['Peyrol, Sainte-Marie',[480,480,1000,800]],['Mayt, col des Saluces',[700,320,1080,560]],['Valbelle, la Plate',[1040,330,1360,600]],['Risoul 1850',[1230,520,1620,680]],['Peyrefolle',[1290,370,1600,560]],['Homme de Pierre',[1500,350,1870,600]]];
+$('sec').innerHTML=SE.map((a,i)=>`<button class="z" data-n="${i}">${a[0]}</button>`).join('');
+$('sec').onclick=e=>{const b=e.target.closest('button');if(b){show(-1);fit(SE[b.dataset.n][1])}};
+$('zi').onclick=()=>zoom(1.500);$('zo').onclick=()=>zoom(1/1.500);
+const P=new Map();let mv=0,gd=0;
+s.onpointerdown=e=>{s.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.offsetX,e.offsetY]);if(P.size===1)mv=0;else mv=99;gd=0};
+const rel=e=>{const r=s.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+s.onpointermove=e=>{if(!P.has(e.pointerId))return;const a=P.get(e.pointerId),b=rel(e);if(P.size===1){V.x-=(b[0]-a[0])/V.k;V.y-=(b[1]-a[1])/V.k;mv+=Math.hypot(b[0]-a[0],b[1]-a[1])}P.set(e.pointerId,b);if(P.size===2){const[p,q]=[...P.values()],D=Math.hypot(p[0]-q[0],p[1]-q[1]);if(gd)zoom(D/gd,(p[0]+q[0])/2,(p[1]+q[1])/2);gd=D}go()};
+s.onpointerdown=(o=>e=>{o(e);P.set(e.pointerId,rel(e))})(s.onpointerdown);
+s.onpointerup=e=>{P.delete(e.pointerId);gd=0;if(mv<8&&!P.size){const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-i]');show(t?+t.dataset.i:-1)}};
+s.onpointercancel=e=>{P.delete(e.pointerId);gd=0};
+s.addEventListener('wheel',e=>{e.preventDefault();const r=rel(e);zoom(Math.exp(-e.deltaY*.002),...r)},{passive:false});
+const nz=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/[’']/g,' ');
+const q=$('q'),res=$('res');
+q.oninput=()=>{const v=nz(q.value.trim()),seen=new Set();if(!v){res.hidden=true;return}
+ const r=N.map((o,i)=>[o,i]).filter(([o])=>{const id=o.n+o.sub;if(o.u||!(nz(o.n).includes(v)||(['resto','pic'].includes(o.k)&&nz(o.sub).includes(v)))||seen.has(id))return false;seen.add(id);return true}).slice(0,12);
+ res.innerHTML=r.map(([o,i])=>`<button data-g="${i}"><span style="flex:none;width:14px;height:14px;border-radius:7px;background:${C[o.k]};border:1px solid var(--line)"></span><span>${o.n}<br><small>${o.sub}</small></span></button>`).join('')||'<p style="padding:12px 14px;margin:0">Aucun résultat sur ce plan.</p>';res.hidden=false};
+const card=(o,i)=>`<article><span class="p" style="--c:${C[o.k]}"><svg viewBox="0 0 20 20">${IC[o.k]}</svg></span><div><h3>${o.n}</h3><p>${o.sub}</p>${o.tx?`<p>${o.tx}</p>`:''}${o.tel?`<p>${T(o.tel)}</p>`:''}<button data-g="${i}">Voir sur le plan</button></div></article>`;
+const li=k=>N.map((o,i)=>o.k===k?card(o,i):'').join('');$('lr').innerHTML=li('resto');$('lp').innerHTML=li('pic');
+$('lv').innerHTML=VI.map(a=>`<li><b>${a[0]}</b><br>${a[1]} ${T(a[2])}</li>`).join('');
+$('lt').innerHTML=['Vars','Risoul'].map(t=>`<table><thead><tr><th>${t}</th><th>Bas</th><th>Haut</th><th>Dénivelé</th><th>Horaires</th></tr></thead><tbody>${G.l.filter(l=>l.s===t).map(l=>{const a=A[l.n];return`<tr><td><b>${l.n}</b><br>${l.t}</td><td>${ca(a)}${mt(a[0])}</td><td>${ca(a)}${mt(a[1])}</td><td>${a[1]-a[0]} m</td><td>${hm(l.o)}<br>${hm(l.f)}</td></tr>`}).join('')}</tbody></table>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){res.hidden=true;show(+b.dataset.g,true);$('m').scrollIntoView({block:'center'})}else if(!e.target.closest('#q'))res.hidden=true});
+let first=true;const start=d=>{if(d?.V){V=d.V;q.value=d.q||'';(d.off||[]).forEach(k=>off.add(k));chips();first=false}const ro=new ResizeObserver(()=>{if(first&&s.clientWidth){first=false;fit(SE[s.clientWidth>900?0:1][1])}go()});ro.observe(s)};
+const hot=self.claude?.hot;hot?.snapshot?.(()=>({V,q:q.value,off:[...off]}));hot?.ready?hot.ready(start):start(hot?.data);
+document.fonts?.ready.then(go);
+}
+</script></body></html>

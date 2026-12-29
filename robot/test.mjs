@@ -1,0 +1,24 @@
+// Bulletins factices, même structure que les vrais (icône de type, nom, horaires, remarque, icône d'état)
+import {analyse, NOMS} from './lire.mjs';
+import assert from 'node:assert/strict';
+export const page = (lignes, maj = '29/12/2026 à 08:16') => `<html><script>var a='image/type/x'</script><div>Mise à jour le ${maj}</div>` + lignes.map(([n, st, t = 'A-B', h = '', c = '']) =>
+  `<div class="l" title='${n}'><img src="https://bulletin.lumiplan.pro/image/type/${t}.svg"><div><div>${n.replace(/&/g, '&amp;')}</div>${h ? `<div>${h}</div>` : ''}</div>${c ? `<div>${c}</div>` : ''}<img src="image/damage/0.svg"><img src="https://bulletin.lumiplan.pro/image/etats/${st}.svg"></div>`).join('\n') + '<div><img src="image/type/A.svg"> Légende <img src="image/etats/O.svg"> Ouvert <img src="image/etats/F.svg"> Fermé</div></html>';
+export const lignes = (s, d = {}) => Object.keys(NOMS[s]).map(n => { const [st = 'O', c = ''] = d[n] || []; const l = NOMS[s][n][0] === '↑'; return [n.toUpperCase(), st, l ? 'TSD' : 'A-B', l ? '09:00 16:30' : '', c]; });
+{
+  const l = lignes('Vars', {'ts fontbonne': ['F', 'ENNEIGEMENT FAIBLE'], mouree: ['H'], 'tk crevoux 1': ['F'], sibieres: ['F'], casse: ['HP'], vallon: ['P'], 'l eterlou': ['F']});
+  l.find(x => x[0] === 'L ETERLOU')[0] = "L'ETERLOU"; l.unshift(['LIAISON VARS-RISOUL', 'P', 'LIAISON', '09:10 16:30']); l.push(['N1 CHEMIN DES CASSETTES', 'H', 'RAQ']);
+  const a = analyse(page(l), 'Vars');
+  assert.equal(a.maj, '2026-12-29T08:16'); assert.deepEqual(a.manquants, []); assert.equal(a.liaison, 'P');
+  assert.deepEqual(a.e['Vars|↑Fontbonne'], ['F', 'enneigement faible', '09:00', '16:30', 'F']);
+  assert.equal(a.e['Vars|↑Sibières'][0], 'O'); assert.equal(a.e['Vars|Sibières'][0], 'F');       // piste et remontée distinctes
+  assert.equal(a.e['Vars|↑Crévoux 1 et 2'][0], 'O'); assert.equal(a.e['Vars|Mourrée'][0], 'F'); assert.equal(a.e['Vars|Casse'][0], 'F');
+  assert.equal(a.e['Vars|Vallon'][0], 'P'); assert.equal(a.e['Vars|Éterlou'][0], 'F'); assert.equal(a.e['Vars|Chemin des Cassettes'][0], 'O');
+}
+{
+  const a = analyse(page(lignes('Risoul', {'r12 melezet': ['P', "jusqu'au pylône 5"], 'plate de la nonne': ['P', 'partie haute réservée ESF/Club des sports'], 'cotes de berge': ['P', 'Partie basse'], 'r16 bergerie': ['XX']})), 'Risoul');
+  assert.deepEqual(a.manquants, []); assert.equal(a.e['Risoul|↑R12 Mélézet'][0], 'F'); assert.equal(a.e['Risoul|Plate de la Nonne'][0], 'F');
+  assert.equal(a.e['Risoul|Côte Berge'][0], 'P'); assert.equal(a.e['Risoul|↑R16 Bergerie'][0], 'F'); // état inconnu = fermé
+}
+assert.throws(() => analyse('<html>panne</html>', 'Vars'));
+assert.ok(analyse(page(lignes('Vars').slice(0, 20)), 'Vars').manquants.length > 10);
+console.log('analyseur : tests réussis');
