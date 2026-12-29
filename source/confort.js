@@ -76,4 +76,16 @@ let tt;function toast(c,ret){const n=c.split('|')[1].replace('↑',''),x=$('to')
  $('ta').hidden=false;$('ta').onclick=()=>{x.hidden=true;if(ret)return ret();bascule(c);gard();form();calc();if(sel>=0)show(sel)}}
 function dis(t){const x=$('to');$('tm').textContent=t;$('ta').hidden=true;x.hidden=false;clearTimeout(tt);tt=setTimeout(()=>x.hidden=true,6000)}
 $('go').onclick=()=>demarre(0);
-$('sos').onclick=()=>$('sd').showModal();$('sx').onclick=()=>$('sd').close();$('sd').onclick=e=>{if(e.target===$('sd'))$('sd').close()};
+$('sos').onclick=()=>$('sd').showModal();$('sx').onclick=()=>$('sd').close();
+// position GPS à lire aux secours : demandée à la main, jamais envoyée ni enregistrée
+{let id=null,mieux=null,tg=0;const zg=$('gz'),fin=()=>{if(id!=null)navigator.geolocation.clearWatch(id);id=null;clearTimeout(tg)};
+ const dit=(t,b)=>{zg.innerHTML=`<p>${t}</p>`;$('gb').textContent=b||'Réessayer';$('gb').disabled=false};
+ const montre=()=>{const c=mieux.coords,la=Math.abs(c.latitude).toFixed(5),lo=Math.abs(c.longitude).toFixed(5),d=new Date(mieux.timestamp),pr=Math.round(c.accuracy),tx=`${la} ${c.latitude<0?'S':'N'}, ${lo} ${c.longitude<0?'O':'E'}`;
+  zg.innerHTML=`<div class="gc"><span>Latitude <b>${la} ${c.latitude<0?'Sud':'Nord'}</b></span><span>Longitude <b>${lo} ${c.longitude<0?'Ouest':'Est'}</b></span></div><p>${pr>100?`<b>Position très imprécise : à ${pr} m près.</b> Restez à découvert, elle peut s’améliorer.`:`Précision : ${pr} m environ.`}${c.altitude!=null&&(c.altitudeAccuracy??99)<=50?` Altitude : ${Math.round(c.altitude)} m environ.`:''} Relevée à ${d.getHours()}h${String(d.getMinutes()).padStart(2,'0')}.</p><button id="gp">Copier la position</button>`;
+  $('gp').onclick=async e=>{try{await navigator.clipboard.writeText(`Ma position GPS : ${tx} (à ${pr} m près, à ${d.getHours()}h${String(d.getMinutes()).padStart(2,'0')})`);e.target.textContent='Position copiée'}catch{e.target.textContent='Copie impossible, lisez les chiffres'}}};
+ $('gb').onclick=()=>{fin();mieux=null;if(!navigator.geolocation)return dit('Ce navigateur ne donne pas la position.');$('gb').disabled=true;$('gb').textContent='Recherche en cours…';zg.innerHTML='<p>Autorisez la localisation si le téléphone le demande. Restez à découvert.</p>';
+  tg=setTimeout(()=>{if(!mieux){fin();dit('Pas de position reçue. Vérifiez que la localisation est autorisée dans les réglages du téléphone. N’attendez pas la position pour appeler.')}},30000);
+  id=navigator.geolocation.watchPosition(p=>{const vieux=mieux&&p.timestamp-mieux.timestamp>20000;if(!mieux||vieux||p.coords.accuracy<=mieux.coords.accuracy){mieux=p;montre()}$('gb').disabled=false;$('gb').textContent='Relancer la recherche'},
+   e=>{if(mieux&&e.code!==1)return;fin();dit(e.code===1?'Localisation refusée. Autorisez-la dans les réglages du téléphone. N’attendez pas la position pour appeler.':'Position introuvable pour le moment. Déplacez-vous à découvert. N’attendez pas la position pour appeler.')},{enableHighAccuracy:true,maximumAge:0,timeout:28000})};
+ $('sd').addEventListener('close',()=>{fin();zg.innerHTML='';$('gb').disabled=false;$('gb').textContent='Afficher ma position GPS'})}
+$('sd').onclick=e=>{if(e.target===$('sd'))$('sd').close()};
