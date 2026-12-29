@@ -16,6 +16,9 @@ r("$('lt').innerHTML=['Vars'","const tabl=()=>$('lt').innerHTML=['Vars'"); r("</
 # état avant la construction des fiches : G et B doivent exister
 r("const N=[];","const N=[];const txl=l=>N.find(o=>o.li===G.l.indexOf(l));",1)
 r("let first=true;const start=",open('bulletin.js').read()+"\nlet first=true;const start=")
+import datetime,zoneinfo
+VN=open('/home/claude/pages/VERSION').read().strip();VD=datetime.datetime.now(zoneinfo.ZoneInfo('Europe/Paris')).strftime('%d/%m/%Y à %Hh%M')
+r('<script>\n{\n',f'<p class="w" id="ver" style="padding-bottom:24px;color:var(--mut)">Version {VN}, du {VD}</p>\n<script>\n{{\n')
 open(O+'index.html','w').write(t)
 for n in('barlow','barlow-semi-condensed'):
     for w in((400,500,600) if n=='barlow' else(500,600,700)): shutil.copy(f'/tmp/f/{n}/package/files/{n}-latin-{w}-normal.woff2',O+f'polices/{n}-{w}.woff2')
