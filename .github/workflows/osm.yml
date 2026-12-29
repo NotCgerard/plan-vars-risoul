@@ -1,0 +1,24 @@
+name: Traces OpenStreetMap (une fois)
+on:
+  push:
+    branches: [donnees-osm]
+permissions:
+  contents: read
+jobs:
+  osm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: |
+          cat > q.txt <<'Q'
+          [out:json][timeout:120];
+          (way["piste:type"](44.545,6.590,44.640,6.735);
+           relation["piste:type"](44.545,6.590,44.640,6.735);
+           way["aerialway"](44.545,6.590,44.640,6.735);
+           nwr["amenity"~"restaurant|bar|cafe|fast_food"](44.545,6.590,44.640,6.735);
+           node["natural"="peak"](44.545,6.590,44.640,6.735););
+          out body geom;
+          Q
+          curl -sS -m 150 -A "plan-ski-personnel (requete unique)" --data-urlencode data@q.txt https://overpass-api.de/api/interpreter -o o.json -w 'HTTP %{http_code}\n'
+          head -c 200 o.json; echo; wc -c o.json
+          echo DEBUT; gzip -9c o.json | base64 -w 4000; echo FIN
