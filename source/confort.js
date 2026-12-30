@@ -108,3 +108,10 @@ $('bf').onclick=()=>volet('bf');$('bs').onclick=()=>volet('bs');$('bk').onclick=
 $('gi').onclick=()=>{volet();$('it').scrollIntoView({block:'start'})};
 $('ft').onclick=()=>{F.forEach(f=>off.delete(f[0]));chips();go()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('bk').hidden){const b=$('pf').hidden?'bs':'bf';volet();$(b).focus()}});
+
+// paramètres
+{let v='';try{v=localStorage.getItem('vr-theme')||''}catch{}
+ const note=(x,ok=true)=>$('tn').textContent=(x==='light'?'Toujours clair, plus lisible en plein soleil.':x==='dark'?'Toujours sombre. Le plan garde son fond blanc.':'Suit le réglage de votre téléphone.')+(ok?'':' Ce choix ne pourra pas être gardé sur cet appareil.');
+ if(v!=='light'&&v!=='dark')v='';document.querySelector(`#th [value="${v}"]`).checked=true;note(v);
+ $('th').onchange=e=>{const x=e.target.value;theme(x);let ok=true;try{x?localStorage.setItem('vr-theme',x):localStorage.removeItem('vr-theme')}catch{ok=false}note(x,ok)};
+ $('rg').onclick=()=>$('pr').showModal();$('px').onclick=()=>$('pr').close();$('pr').onclick=e=>{if(e.target===$('pr'))$('pr').close()}}
