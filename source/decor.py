@@ -79,6 +79,10 @@ def final():
     mir=lambda R:[(-1800-x,y) for x,y in R[::-1] if -900<x<=1200]+R+[(5800-x,y) for x,y in R[::-1] if 800<=x<2900]
     LOIN=mir(LOIN);PRES=mir(PRES);FG=[(-3000,900)]+FG+[(5000,900)]
     nu=''.join(f'<ellipse cx="{x}" cy="{y}" rx="{w}" ry="{h}" fill="#fff" opacity=".8"/>' for X,Y in((-620,-190),(-80,-150),(520,-210),(1080,-190),(1640,-140),(2150,-200),(2700,-160)) for x,y,w,h in((X,Y,95,15),(X-35,Y-13,48,17),(X+28,Y-17,58,22),(X+75,Y-5,45,13)))
-    o=B();return o.replace('fill="url(#ci)"/>','fill="url(#ci)"/>'+nu,1)
+    o=B()
+    # ciel : jour en clair, bleu nuit en sombre ; montagnes identiques
+    for j,n in(('#a9cfec','#0b1830'),('#d3e7f5','#1b3355'),('#f3f9fd','#3f6189')):
+        k=f'stop-color="{j}"';assert o.count(k)==1;o=o.replace(k,f'style="stop-color:light-dark({j},{n})"')
+    return o.replace('fill="url(#ci)"/>','fill="url(#ci)"/><g class="nu">'+nu+'</g>',1)
 if __name__=='__main__':
     o=final();json.dump(dict(F=o),open('decor.json','w'));print(len(o))

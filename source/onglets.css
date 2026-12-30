@@ -17,3 +17,5 @@ html:not(.plein) #to{bottom:calc(78px + env(safe-area-inset-bottom))}
 #tb button{display:flex;justify-content:center;align-items:center;gap:8px;min-height:44px}#tb svg{width:22px;height:22px}#tb em{position:static}#tb{padding-block:3px calc(3px + env(safe-area-inset-bottom))}#lg{padding-block:2px}}
 @media(max-height:480px){html:not(.plein) #zz{display:grid!important;grid-template-columns:44px 44px;gap:8px}}
 #br{max-width:1240px;margin-inline:auto;box-sizing:border-box}@media(min-width:800px) and (min-height:481px){#ht{display:flex;align-items:center;max-width:1240px;width:100%;margin:auto}#ht>.w{flex:1.4}#ht #bw{flex:1}#br{padding:10px 16px 8px 0}}
+/* nuages plus discrets la nuit */
+.nu ellipse{fill:light-dark(#fff,#8fa9c6)}.nu{opacity:1}
