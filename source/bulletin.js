@@ -36,7 +36,7 @@ document.querySelectorAll('a[href^=http]').forEach(a=>{a.target='_blank';a.rel='
 // chapitres : état retenu sur le téléphone
 {const C='vr-chap';let m={};try{m=JSON.parse(localStorage.getItem(C))||{}}catch{}
  const D=[...document.querySelectorAll('.ch')];for(const x of D){if(x.dataset.ch in m)x.open=!!m[x.dataset.ch];x.addEventListener('toggle',()=>{m[x.dataset.ch]=x.open?1:0;try{localStorage.setItem(C,JSON.stringify(m))}catch{}})}
- document.addEventListener('click',e=>{if(e.target.closest('#gi,[data-r]'))document.querySelector('#it .ch').open=true},true)}
+}
 let touche=false;for(const t of['pointerdown','keydown'])addEventListener(t,()=>touche=true,{once:true,capture:true});
 {const h=$('hc'),app=matchMedia('(display-mode:standalone)').matches||navigator.standalone;const pret=()=>{h.textContent=app?'Application enregistrée : le plan s’ouvre sans réseau.':'Pour l’avoir sans réseau : bouton de partage, puis « Sur l’écran d’accueil ». Ouvrez ensuite l’icône une fois avec du réseau.'};
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').then(r=>{navigator.serviceWorker.ready.then(()=>{if(!$('nv'))pret()});let pr=null,go1=false;

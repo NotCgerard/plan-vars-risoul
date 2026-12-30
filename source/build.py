@@ -27,7 +27,7 @@ i=t.index('<h3>Rentrer à Risoul</h3>');j=t.index('</div></div></div>',i);t=t[:j
 r('contre 2 557 m ailleurs.','contre 2 557 m ailleurs. Ceux des pistes sont calculés d’après le relief de l’IGN et arrondis à 10 m.')
 i=t.index("const bg='");j=t.index("';",i);t=t[:i]+"const bg='"+json.load(open(W+'decor.json'))['F']+t[j:]
 r('<b>Montagnes grises :</b> simple décor, sans valeur de repère.','<b>Montagnes du fond et ciel :</b> décor inventé, sans valeur de repère.')
-t=t.replace('</head>','<style>'+open('chapitres.css').read()+'</style></head>',1)
+t=t.replace('</head>','<style>'+open('chapitres.css').read()+open('onglets.css').read()+'</style></head>',1)
 r("const R={a:null,b:null,mx:2,tk:false,w:null}","const R={a:null,b:null,mx:PRF.mx,tk:PRF.tk,w:null}")
 r('fit(SE[s.clientWidth>900?0:1][1])','fit((SE.find(a=>a[0]===PRF.se)||SE[0])[1])')
 r('#et small{','.ch>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px}.ch>summary::-webkit-details-marker{display:none}.ch>summary h2{margin:0}.ch>summary::after{content:"";flex:none;width:11px;height:11px;margin-right:6px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-3px,-3px)}.ch[open]>summary::after{transform:rotate(-135deg) translate(-3px,-3px)}section.w:has(>.ch){padding-block:6px!important;border-top:1px solid var(--line)}section.w>.ch[open]{padding-bottom:18px}#ret .s{max-width:1240px;margin:0 auto;padding:10px 16px;box-sizing:border-box}#ret .w{padding-top:0!important}#et small{')
@@ -94,6 +94,29 @@ r("form();calc();if(d?.V){","form();calc();reprend();if(rt>=0)first=false;if(d?.
 import datetime,zoneinfo
 VN=open('/home/claude/pages/VERSION').read().strip();VD=datetime.datetime.now(zoneinfo.ZoneInfo('Europe/Paris')).strftime('%d/%m/%Y à %Hh%M')
 r('<script>\n{\n',f'<p class="w" style="color:var(--mut)">Tracés réels utilisés pour la position : <a href="https://www.openstreetmap.org/copyright">© les contributeurs d’OpenStreetMap</a>, licence ODbL. Passages plats et remontées calculés d’après le relief de l’IGN, via Mapterhorn. La position reste sur votre téléphone.</p><p class="w" id="ver" style="padding-bottom:24px;color:var(--mut)">Version {VN}, du {VD}</p>\n<script>\n{{\n')
+# ---- trois onglets : Plan, Itinéraire, Infos
+def prend(debut,fin):
+    global t
+    assert t.count(debut)==1,(debut,t.count(debut));i=t.index(debut);j=t.index(fin,i)+len(fin);x=t[i:j];t=t[:i]+t[j:];return x
+so=prend('<p class="w" id="so">','</p>')
+rech=prend('<div class="w" style="position:relative;padding-bottom:8px"><input id="q"','<div id="res" hidden></div></div>')
+i=t.index('<div id="bw">');j=t.index('<p id="lg"></p>')+len('<p id="lg"></p>');plan=t[i:j];t=t[:i]+'@@'+t[j:]
+plan=plan.replace('<button class="z" id="gi">Itinéraire</button>','').replace('<div id="m">','</div><div id="m">',1)
+itin=prend('<section class="w" id="it">','</section>')
+itin=itin.replace('<details class="ch" data-ch="itinéraire" open><summary><h2>Itinéraire</h2></summary>','').replace('<p id="ri" aria-live="polite"></p></details></section>','</section>')
+ou='<p style="margin-top:8px">Ou touchez le plan, puis « Partir d’ici » ou « Aller ici ».</p>'
+i=itin.index('<div id="et">');j=itin.index('</small></div>',i)+len('</small></div>');et=itin[i:j];itin=itin[:i]+itin[j:]
+assert ou in itin and '<details id="fm">' in itin
+itin=itin.replace(ou,'<p style="margin-top:10px">Ou touchez le plan, puis «\u00a0Partir\u00a0d’ici\u00a0» ou «\u00a0Aller\u00a0ici\u00a0».</p>')
+itin=itin.replace('<details id="fm">','<p id="ri" aria-live="polite"></p>'+et+'<details id="fm">',1)
+i=t.index('@@');j=t.index('<div id="to" role="status"');inf=t[i+2:j];t=t[:i]+'@@'+t[j:]
+i=t.index('<p class="w" style="color:var(--mut)">Tracés réels');j=t.index('<script>\n{',i);pied=t[i:j];t=t[:i]+t[j:]
+ico=dict(plan='<path d="M3 6l6-2.500 6 2.500 6-2.500v14l-6 2.500-6-2.500-6 2.500zM9 3.500v14M15 6v14"/>',itin='<circle cx="6" cy="18.500" r="2.500"/><circle cx="18" cy="5.500" r="2.500"/><path d="M8.500 18.500H15a3.500 3.500 0 0 0 0-7H9a3 3 0 0 1 0-6h6.500"/>',infos='<circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.500v.1"/>')
+nav='<nav id="tb" role="tablist" aria-label="Navigation">'+''.join(f'<button role="tab" data-o="{k}" aria-controls="{c}" aria-selected="{"true" if k=="plan" else "false"}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ico[k]}</svg><span>{l}</span>{"<em hidden></em>" if k=="itin" else ""}</button>' for k,l,c in(('plan','Plan','cp'),('itin','Itinéraire','vi'),('infos','Infos','vf')))+'</nav>'
+t=t.replace('@@','<main id="ma"><div id="cp" role="tabpanel" aria-label="Plan"><div id="ht">'+rech+plan+'</div><div class="fe" id="vi" role="tabpanel" aria-label="Itinéraire" hidden><h2>Itinéraire</h2>'+itin+'</div><div class="fe" id="vf" role="tabpanel" aria-label="Infos" hidden><h2>Infos</h2>'+inf+so+pied+'</div></main>'+nav+'\n',1)
+t=re.sub(r"\$\('m'\)\.scrollIntoView\([^)]*\)","onglet('plan')",t);t=re.sub(r"\$\('it'\)\.scrollIntoView\([^)]*\)","onglet('itin')",t)
+assert 'scrollIntoView' not in t.split('<script>\n{')[1],re.findall(r'.{40}scrollIntoView',t)
+_ids=re.findall(r'<[a-zA-Z][^>]*? id="([\w-]+)"',t);_dbl={x for x in _ids if _ids.count(x)>1}-{'dx'};assert not _dbl,('identifiants en double',_dbl)
 def _ech(m):
     c=m[0]
     c=re.sub(r'(font-size:)(\d+(?:\.\d+)?)px',r'\1calc(\2px*var(--ts,1))',c)

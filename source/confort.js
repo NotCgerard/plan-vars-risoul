@@ -69,7 +69,7 @@ $('cl').onclick=()=>rt>=0?arrete():efface();
 setInterval(()=>{if(rt>=0)etape()},6e4);
 function reprend(){try{const m=JSON.parse(localStorage.getItem(RK0));if(m?.j===jour()&&S.length&&m.s===signe()&&S[m.i])demarre(m.i)}catch{}}
 let ouv=false;
-function panneau(){if(rt>=0&&signe()!==sig){rt=-1;memo();if(auto1)racine.classList.remove('plein')}const p=$('pn'),plein=$('ro').innerHTML!=='';p.hidden=!plein;$('ri').innerHTML='';if(!plein){etape();return}
+function panneau(){pastille();if(rt>=0&&signe()!==sig){rt=-1;memo();if(auto1)racine.classList.remove('plein')}const p=$('pn'),plein=$('ro').innerHTML!=='';p.hidden=!plein;$('ri').innerHTML='';if(!plein){etape();return}
  const L=S.filter(z=>z.l!=null),mx=Math.max(-1,...S.filter(z=>z.c).map(z=>RG[z.c])),der=L.map(z=>G.l[z.l]).sort((a,b)=>a.f<b.f?-1:1)[0],ok=S.length>0;
  const t=ok?`${L.length?`${L.length} remontée${L.length>1?'s':''}`:'Aucune remontée'}${mx>=0?`, ${CO[mx]} au maximum`:''}`:R.w?'Vous y êtes déjà':'Aucun itinéraire fiable';
  p.classList.toggle('ouv',ouv||!ok);$('pt').hidden=!ok;$('cl').hidden=false;$('cl').textContent=ok?'× Quitter l’itinéraire':'× Fermer';$('pt').setAttribute('aria-expanded',ouv||!ok);
@@ -77,6 +77,7 @@ function panneau(){if(rt>=0&&signe()!==sig){rt=-1;memo();if(auto1)racine.classLi
  $('pw').innerHTML=ok?tard(L)+lia(S):'';
  $('pk').innerHTML=S.map((z,i)=>`<button data-e="${i}"><i style="background:${z.l!=null?C.lift:C[z.c]}">${i+1}</i>${nmS(z)}${PRF.lt&&z.l==null?` (${LET[z.c]})`:''}</button>`).join('');
  $('ri').innerHTML=`<b>${t}.</b> <button class="z" id="rv">Voir sur le plan</button>`;$('rv').onclick=()=>$('m').scrollIntoView({block:'start'});$('go').hidden=!ok;etape()}
+function pastille(){const e=$('tb').querySelector('em');e.hidden=!S.length;e.textContent=S.length||'';e.setAttribute('aria-label',S.length?`${S.length} étapes`:'')}
 $('pt').onclick=()=>{ouv=!ouv;panneau();if(!ouv&&S.length)cadre(S);go()};
 let tt;function toast(c,ret){const n=c.split('|')[1].replace('↑',''),x=$('to');$('tm').textContent=`${fer.has(c)?'Fermé':'Rouvert'} : ${n}`;x.hidden=false;clearTimeout(tt);tt=setTimeout(()=>x.hidden=true,8000);
  $('ta').hidden=false;$('ta').onclick=()=>{x.hidden=true;if(ret)return ret();bascule(c);gard();form();calc();if(sel>=0)show(sel)}}
@@ -111,7 +112,10 @@ $('d').addEventListener('click',e=>{if(!e.target.closest('#fp')||sel<0)return;fo
 // Filtres et Secteurs : un seul volet ouvert, un appui à côté le referme sans rien toucher d'autre
 function volet(b){for(const[x,p]of[['bf','pf'],['bs','pz']]){const o=x===b&&$(p).hidden;$(p).hidden=!o;$(x).setAttribute('aria-expanded',o)}$('bk').hidden=$('pf').hidden&&$('pz').hidden}
 $('bf').onclick=()=>volet('bf');$('bs').onclick=()=>volet('bs');$('bk').onclick=()=>volet();
-$('gi').onclick=()=>{volet();$('it').scrollIntoView({block:'start'})};
+// onglets : le plan reste en place dessous, les deux autres écrans le recouvrent
+function onglet(k){volet();const p=$('tb').querySelector('[aria-selected=true]').dataset.o;for(const b of $('tb').children)b.setAttribute('aria-selected',b.dataset.o===k);
+ $('vi').hidden=k!=='itin';$('vf').hidden=k!=='infos';$('cp').inert=k!=='plan';if(p===k&&k!=='plan')$(k==='itin'?'vi':'vf').scrollTo({top:0,behavior:'smooth'});go()}
+$('tb').onclick=e=>{const b=e.target.closest('button');if(b)onglet(b.dataset.o)};
 $('ft').onclick=()=>{F.forEach(f=>off.delete(f[0]));chips();go()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('bk').hidden){const b=$('pf').hidden?'bs':'bf';volet();$(b).focus()}});
 
