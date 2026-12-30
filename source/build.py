@@ -25,6 +25,8 @@ t,n=re.subn(r'(<section class="w"[^>]*>)<h2>([^<]*)</h2>(.*?)</section>',pli,t,f
 r('<div id="ret"><div class="w"><div><h2>Ne ratez pas la liaison</h2>','<div id="ret"><details class="ch" data-ch="liaison" open><summary class="s"><h2>Ne ratez pas la liaison</h2></summary><div class="w"><div>')
 i=t.index('<h3>Rentrer à Risoul</h3>');j=t.index('</div></div></div>',i);t=t[:j]+'</div></div></details></div>'+t[j+18:]
 r('contre 2 557 m ailleurs.','contre 2 557 m ailleurs. Ceux des pistes sont calculés d’après le relief de l’IGN et arrondis à 10 m.')
+i=t.index("const bg='");j=t.index("';",i);t=t[:i]+"const bg='"+json.load(open(W+'decor.json'))['F']+t[j:]
+r('<b>Montagnes grises :</b> simple décor, sans valeur de repère.','<b>Montagnes du fond et ciel :</b> décor inventé, sans valeur de repère.')
 t=t.replace('</head>','<style>'+open('chapitres.css').read()+'</style></head>',1)
 r("const R={a:null,b:null,mx:2,tk:false,w:null}","const R={a:null,b:null,mx:PRF.mx,tk:PRF.tk,w:null}")
 r('fit(SE[s.clientWidth>900?0:1][1])','fit((SE.find(a=>a[0]===PRF.se)||SE[0])[1])')
