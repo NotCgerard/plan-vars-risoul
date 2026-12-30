@@ -9,16 +9,16 @@ function noms(z,bx){const W=s.clientWidth,H=s.clientHeight,rte=S.length>0;let h=
  const libre=b=>!bx.some(a=>b[0]<a[2]&&b[2]>a[0]&&b[1]<a[3]&&b[3]>a[1]);
  for(const id of['zz','cl','pn','d']){const e=$(id);if(e.offsetParent&&e.offsetWidth)bx.push([e.offsetLeft-4,e.offsetTop-4,e.offsetLeft+e.offsetWidth+4,e.offsetTop+e.offsetHeight+4])}
  // c : centres possibles ; oblige : toujours affiché
- const pose=(cle,c,t,fs,col,w,op=1,oblige)=>{const tw=larg(t,w)*fs/2+3,th=fs*.56+2,box=([x,y])=>[x-tw,y-th,x+tw,y+th];let k=der0.get(cle);
+ const pose=(cle,c,t,fs,col,w,op=1,oblige)=>{fs=+(fs*PRF.ts).toFixed(1);const tw=larg(t,w)*fs/2+3,th=fs*.56+2,box=([x,y])=>[x-tw,y-th,x+tw,y+th];let k=der0.get(cle);
   const bon=p=>{if(!p)return false;const b=box(p);return b[0]>1&&b[2]<W-1&&b[1]>1&&b[3]<H-1&&libre(b)};
   if(k==null||!bon(c[k]))k=c.findIndex(bon);if(k<0){der0.delete(cle);if(!oblige)return;const[x,y]=c[0];if(x<-tw||x>W+tw||y<0||y>H)return;k=0}else der0.set(cle,k);
   const p=c[k];bx.push(box(p));h+=`<text x="${p[0].toFixed(1)}" y="${(p[1]+fs*.34).toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="${w}" fill="${col}"${op<1?` opacity="${op}"`:''}>${t}</text>`};
- const autour=(x,y,t,fs,w,r)=>{const l=larg(t,w)*fs/2+r+3,v=r+fs*.56+3;return[[x,y+v],[x,y-v],[x+l,y],[x-l,y],[x+l*.6,y+v],[x-l*.6,y+v],[x+l*.6,y-v],[x-l*.6,y-v]]};
- const fil=o=>{const p=ptsde(o),c=[];for(const d of[0,-17,17])for(const q of p)c.push([X(q[0]),Y(q[1])+d]);return c};
+ const autour=(x,y,t,fs,w,r)=>{fs*=PRF.ts;const l=larg(t,w)*fs/2+r+3,v=r+fs*.56+3;return[[x,y+v],[x,y-v],[x+l,y],[x-l,y],[x+l*.6,y+v],[x-l*.6,y+v],[x+l*.6,y-v],[x-l*.6,y-v]]};
+ const fil=o=>{const p=ptsde(o),c=[];for(const d of[0,-17*PRF.ts,17*PRF.ts])for(const q of p)c.push([X(q[0]),Y(q[1])+d]);return c};
  const nom=(o,op)=>pose(o,fil(o),o.n,15,o.k==='lift'?'#3b454e':C[o.k],o.k==='lift'?700:600,op);
  bx.push(...NB);
  if(rte)[[S[0].g[0][0],'Départ'],[S[S.length-1].g.at(-1).at(-1),'Arrivée']].forEach(([p,t])=>{const x=X(p[0]),y=Y(p[1]);bx.push([x-10,y-10,x+10,y+10]);pose(t,autour(x,y,t,17,700,11),t,17,'#14202b',700,1,true)});
- PL.forEach(p=>{if(p[3]){const fs=V.k<.4?14:19,x=X(p[0]),y=Y(p[1]-98);pose(p,[[0,0],[0,-20],[0,20],[0,-40],[0,40],[40,0],[-40,0],[60,22],[60,-22],[0,60],[60,44],[0,80]].map(d=>[x+d[0],y+d[1]]),p[2],fs,'#14202b',700,1,!rte)}});
+ PL.forEach(p=>{if(p[3]){const fs=V.k<.4?14:19,x=X(p[0]),y=Y(p[1]-98);pose(p,[[0,0],[0,-20],[0,20],[0,-40],[0,40],[40,0],[-40,0],[60,22],[60,-22],[0,60],[60,44],[0,80]].map(d=>[x+d[0],y+d[1]]).concat(x>0&&x<W?[0,-20,20,40].map(d=>{const l=larg(p[2],700)*fs*PRF.ts/2+6;return[Math.min(Math.max(x,l),W-l),y+d]}):[]),p[2],fs,'#14202b',700,1,!rte)}});
  croix(bx,libre);
  const pas0=new Set(S.map(q=>q.l!=null?'l'+q.l:'p'+q.t[0][0])),duT=o=>pas0.has(o.li!=null?'l'+o.li:'p'+o.pi),op=rte?.45:1;
  if(rte&&V.k>.5)LM.forEach(({o})=>{if(duT(o))nom(o,1)});
@@ -28,7 +28,13 @@ function noms(z,bx){const W=s.clientWidth,H=s.clientHeight,rte=S.length>0;let h=
  if(V.k>.55&&!off.has('alt')&&!off.has('lift'))for(const e of V.k>.8?[1,0]:[1])LA.forEach(o=>{if(!o.alt)return;const q=e?o.pts[o.pts.length-1]:o.pts[0],t=ca(o.alt)+mt(o.alt[e]),a=autour(X(q[0]),Y(q[1]),t,14,700,5);pose(o.n+e,e?[a[1],a[0],...a.slice(2)]:a,t,14,C.alt,700,op)});
  if(V.k>.55)PL.forEach(p=>{if(!p[3]){const x=X(p[0]),y=Y(p[1]-98);pose(p,[0,-16,16].map(d=>[x,y+d]),p[2],14,'#4d5a66',600,op)}});
  if(V.k>1.5)pt.forEach(o=>{if(o.k!=='resto'&&!off.has(o.k))lieu(o,op)});
+ if(PRF.lt)h+=lettres(libre,bx,rte);
  lb.innerHTML=h}
+// lettres de couleur : une pastille par piste, là où il reste de la place
+const LET={verte:'V',bleue:'B',rouge:'R',noire:'N'};let attente=false;
+function lettres(libre,bx,rte){let h='';const W=s.clientWidth,H=s.clientHeight,r=(V.k<.45?6.5:8.5)*PRF.ts,b=([x,y])=>[x-r-1,y-r-1,x+r+1,y+r+1];
+ for(const o of N){if(o.pi==null||o.h||off.has(o.k)||ptsde(o).L*V.k<26)continue;const p=ptsde(o).C.map(q=>[X(q[0]),Y(q[1])]).find(q=>q[0]>r&&q[1]>r&&q[0]<W-r&&q[1]<H-r&&libre(b(q)));if(!p)continue;bx.push(b(p));
+  h+=`<g opacity="${rte&&!S.some(z=>z.t?.some(t=>t[0]===o.pi))?.4:1}"><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" fill="${C[o.k]}" stroke="#fff" stroke-width="1.500"/><text x="${p[0].toFixed(1)}" y="${(p[1]+r*.45).toFixed(1)}" text-anchor="middle" font-size="${(r*1.35).toFixed(1)}" font-weight="700" fill="#fff" style="stroke:none">${LET[o.k]}</text></g>`}return h}
 function croix(bx,libre){let h='';const W=s.clientWidth,H=s.clientHeight,r=V.k<.4?6:9;for(const o of N){const c=clo(o);if(!c||o.h||off.has(o.k)||!fer.has(c))continue;
   const ok=[];for(const p of ptsde(o).C){const x=X(p[0]),y=Y(p[1]);if(x<r||y<r||x>W-r||y>H-r)continue;ok.push([x,y])}
   if(!ok.length)continue;const b=([x,y])=>[x-r-2,y-r-2,x+r+2,y+r+2],q=ok.find(t=>libre(b(t)))||(S.length||V.k<.45?null:ok[0]);if(!q)continue;bx.push(b(q));const a=(r*.42).toFixed(1);
@@ -45,7 +51,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sd').open&&raci
 let rt=-1,sig='';const RK0='vr-route',signe=()=>S.map(z=>z.k).join('>');
 const memo=()=>{try{rt<0?localStorage.removeItem(RK0):localStorage.setItem(RK0,JSON.stringify({j:jour(),i:rt,s:sig}))}catch{}};
 function demarre(i){rt=i;if($('ta').hidden)$('to').hidden=true;sig=signe();ouv=false;if(!racine.classList.contains('plein')){auto1=true;racine.classList.add('plein')}const a=auto1;plein(true);auto1=a;$('d').hidden=true;sel=-1;$('hi').setAttribute('d','');panneau();cadre([S[rt]]);memo()}
-function arrete(){const a=auto1;rt=-1;memo();panneau();if(a)plein(false);else if(S.length)cadre(S);go()}
+function arrete(){const a=auto1;rt=-1;memo();if(attente){attente=false;R.mx=PRF.mx;R.tk=PRF.tk;form();calc()}panneau();if(a)plein(false);else if(S.length)cadre(S);go()}
 const aller=i=>{if(i<0)return;if(i>=S.length)return arrete();rt=i;memo();panneau();cadre([S[rt]])};
 function etape(){const z=S[rt],e=$('er');$('pn').classList.toggle('rte',rt>=0);racine.classList.toggle('enr',rt>=0);
  const P=$('rt').children,idx=S.flatMap((q,i)=>q.g.map(()=>i)),n=idx.length;for(let i=0;i<P.length;i++)P[i].setAttribute('opacity',rt<0||idx[i%n]===rt?1:.35);
@@ -69,7 +75,7 @@ function panneau(){if(rt>=0&&signe()!==sig){rt=-1;memo();if(auto1)racine.classLi
  p.classList.toggle('ouv',ouv||!ok);$('pt').hidden=!ok;$('cl').hidden=false;$('cl').textContent=ok?'× Quitter l’itinéraire':'× Fermer';$('pt').setAttribute('aria-expanded',ouv||!ok);
  $('ps').innerHTML=`<b>${t}</b>${ok?`<small>${der?`${der.n} ferme à ${hh(der.f)}`:S.some((z,i)=>pouss(z,S[i-1],S[i+1]).startsWith('<b>'))?'À la descente, avec une montée à faire en poussant':'Trajet uniquement à la descente'}</small>`:''}`;$('pe').textContent=ok?(ouv?'Réduire':'Étapes'):'';
  $('pw').innerHTML=ok?tard(L)+lia(S):'';
- $('pk').innerHTML=S.map((z,i)=>`<button data-e="${i}"><i style="background:${z.l!=null?C.lift:C[z.c]}">${i+1}</i>${nmS(z)}</button>`).join('');
+ $('pk').innerHTML=S.map((z,i)=>`<button data-e="${i}"><i style="background:${z.l!=null?C.lift:C[z.c]}">${i+1}</i>${nmS(z)}${PRF.lt&&z.l==null?` (${LET[z.c]})`:''}</button>`).join('');
  $('ri').innerHTML=`<b>${t}.</b> <button class="z" id="rv">Voir sur le plan</button>`;$('rv').onclick=()=>$('m').scrollIntoView({block:'start'});$('go').hidden=!ok;etape()}
 $('pt').onclick=()=>{ouv=!ouv;panneau();if(!ouv&&S.length)cadre(S);go()};
 let tt;function toast(c,ret){const n=c.split('|')[1].replace('↑',''),x=$('to');$('tm').textContent=`${fer.has(c)?'Fermé':'Rouvert'} : ${n}`;x.hidden=false;clearTimeout(tt);tt=setTimeout(()=>x.hidden=true,8000);
@@ -115,3 +121,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('bk').hidden){co
  if(v!=='light'&&v!=='dark')v='';document.querySelector(`#th [value="${v}"]`).checked=true;note(v);
  $('th').onchange=e=>{const x=e.target.value;theme(x);let ok=true;try{x?localStorage.setItem('vr-theme',x):localStorage.removeItem('vr-theme')}catch{ok=false}note(x,ok)};
  $('rg').onclick=()=>$('pr').showModal();$('px').onclick=()=>$('pr').close();$('pr').onclick=e=>{if(e.target===$('pr'))$('pr').close()}}
+
+{const garde=()=>{try{localStorage.setItem('vr-regl',JSON.stringify(PRF))}catch{}},coche=(n,v)=>document.querySelector(`#pr [name=${n}][value="${v}"]`).checked=true;
+ $('pe0').innerHTML=SE.map(a=>`<option value="${a[0]}">${a[0]}${a[0]==='Tout'?' (par défaut)':''}</option>`).join('');if(!SE.some(a=>a[0]===PRF.se))PRF.se='Tout';
+ const taille=()=>$('pq').textContent=PRF.ts===1?'Taille conseillée. S’applique aux noms du plan et aux textes.':'Noms plus lisibles, mais moins nombreux sur le plan. Touchez « Normale » pour revenir à la taille conseillée.';
+ const itin=()=>{if(rt>=0){attente=true;$('pi').textContent='Enregistré. Pris en compte à la fin de l’itinéraire en cours.'}else{R.mx=PRF.mx;R.tk=PRF.tk;form();calc()}garde()};
+ coche('pm',PRF.mx);coche('ps0',PRF.ts);$('pt0').checked=PRF.tk;$('pl0').checked=PRF.lt;$('pe0').value=PRF.se;taille();
+ $('pm').onchange=e=>{PRF.mx=+e.target.value;itin()};$('pt0').onchange=e=>{PRF.tk=e.target.checked;itin()};
+ $('ps0').onchange=e=>{PRF.ts=+e.target.value;tailles();taille();garde();panneau();go()};
+ $('pl0').onchange=e=>{PRF.lt=e.target.checked;garde();panneau();go()};$('pe0').onchange=e=>{PRF.se=e.target.value;garde()}}
