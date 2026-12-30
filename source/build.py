@@ -17,11 +17,21 @@ r("$('lt').innerHTML=['Vars'","const tabl=()=>$('lt').innerHTML=['Vars'"); r("</
 # état avant la construction des fiches : G et B doivent exister
 r("const N=[];","const N=[];const txl=l=>N.find(o=>o.li===G.l.indexOf(l));",1)
 r("let first=true;const start=",open('bulletin.js').read()+"\nlet first=true;const start=")
+# webcams : liens seulement
+r("const sm=a=>{",open('webcams.js').read()+"const sm=a=>{")
+r("pic:'#6d28c9'}","pic:'#6d28c9',cam:'#00788f'}")
+r('stroke-width="2" fill="none" stroke-linecap="round"/>\'};','stroke-width="2" fill="none" stroke-linecap="round"/>\',cam:\'<path d="M2.500 6h9.500v8.500H2.500zM12 9.200l5.500-2.700v7.500L12 11.300z" fill="#fff" stroke="#fff" stroke-width="1" stroke-linejoin="round"/>\'};')
+r("['pic','Pique-nique'],","['pic','Pique-nique'],['cam','Webcams'],")
+r("k==='resto'||k==='pic'?'d':''","k==='resto'||k==='pic'||k==='cam'?'d':''")
+r("$('lp').innerHTML=li('pic');","$('lp').innerHTML=li('pic');$('lw').innerHTML=li('cam');")
+r('<button data-g="${i}">Voir sur le plan</button></div></article>','<div class="cb">${o.url?lcam(o,"lk"):""}<button data-g="${i}">Voir sur le plan</button></div></div></article>')
+i=t.index('<div class="l" id="lp"></div></section>')+len('<div class="l" id="lp"></div></section>')
+t=t[:i]+'\n<section class="w" style="padding-top:0"><h2>Webcams</h2><p>Chaque lien ouvre la page du fournisseur de la station. Il faut du réseau. Regardez l’heure de l’image : elle peut dater. Une webcam ne dit pas si une piste est ouverte. Les emplacements sur le plan sont approximatifs.</p><div class="l" id="lw"></div></section>'+t[i:]
 # chapitres dépliables
 def pli(m):
     ti=m[2]; k=re.sub(r'\W+','-',ti.lower()).strip('-')
     return f'{m[1]}<details class="ch" data-ch="{k}"{" open" if ti=="Itinéraire" else ""}><summary><h2>{ti}</h2></summary>{m[3]}</details></section>'
-t,n=re.subn(r'(<section class="w"[^>]*>)<h2>([^<]*)</h2>(.*?)</section>',pli,t,flags=re.S);assert n==6,n
+t,n=re.subn(r'(<section class="w"[^>]*>)<h2>([^<]*)</h2>(.*?)</section>',pli,t,flags=re.S);assert n==7,n
 r('<div id="ret"><div class="w"><div><h2>Ne ratez pas la liaison</h2>','<div id="ret"><details class="ch" data-ch="liaison" open><summary class="s"><h2>Ne ratez pas la liaison</h2></summary><div class="w"><div>')
 i=t.index('<h3>Rentrer à Risoul</h3>');j=t.index('</div></div></div>',i);t=t[:j]+'</div></div></details></div>'+t[j+18:]
 r('contre 2 557 m ailleurs.','contre 2 557 m ailleurs. Ceux des pistes sont calculés d’après le relief de l’IGN et arrondis à 10 m.')
@@ -35,7 +45,7 @@ r('#et small{','.ch>summary{list-style:none;cursor:pointer;display:flex;justify-
 r('<header class="w"><h1>Plan Vars – Risoul, hiver 2026-2027</h1><p>Version personnelle non officielle, redessinée d’après les plans 2026-2027 des deux stations.</p></header>',
  '<header id="hd"><div class="w"><h1>Vars – Risoul</h1><div class="hb"><button id="rg" aria-label="Paramètres"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" aria-hidden="true"><path d="__ROUE__"/><circle cx="12" cy="12" r="3.200"/></svg></button><button id="sos">Secours</button></div></div></header><p class="w" id="so">Plan personnel non officiel, hiver 2026-2027</p>')
 r('body{padding-top:env(safe-area-inset-top);','body{')
-r('.ch>summary{list-style','#hd{position:sticky;top:0;z-index:20;background:var(--bg);padding:calc(6px + env(safe-area-inset-top)) 0 6px;border-bottom:1px solid var(--line)}#hd .w{display:flex;justify-content:space-between;align-items:center}#hd h1{font-size:26px}#sos{background:#d81f26;color:#fff;border:0;border-radius:6px;padding:0 18px}#so{font-size:14.5px;color:var(--mut);margin:6px auto}#m,#it{scroll-margin-top:calc(57px + env(safe-area-inset-top))}'
+r('.ch>summary{list-style','.cb{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}.lk{display:inline-flex;align-items:center;min-height:44px;font-weight:600}#d .go .lc{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:6px;background:#fff;color:#14202b;font:600 16px "Barlow Semi Condensed",sans-serif;text-decoration:none}#hd{position:sticky;top:0;z-index:20;background:var(--bg);padding:calc(6px + env(safe-area-inset-top)) 0 6px;border-bottom:1px solid var(--line)}#hd .w{display:flex;justify-content:space-between;align-items:center}#hd h1{font-size:26px}#sos{background:#d81f26;color:#fff;border:0;border-radius:6px;padding:0 18px}#so{font-size:14.5px;color:var(--mut);margin:6px auto}#m,#it{scroll-margin-top:calc(57px + env(safe-area-inset-top))}'
  '#gl .ff path:not(:last-child){opacity:.3}#gl .ff .t{stroke-dasharray:7 7}#fx.dim{opacity:.35}#lg{font-size:15px;margin:0 auto 6px;display:flex;gap:8px;align-items:center;max-width:1240px;padding-inline:16px}#lg svg{flex:none}#lg.al{color:light-dark(#b3121a,#ff8a8f);font-weight:600}'
  '#pn{position:absolute;left:8px;right:8px;bottom:8px;max-width:520px;background:#fff;color:#14202b;border:1px solid #9aa5ae;border-radius:10px;box-shadow:0 6px 20px #0004;display:flex;flex-direction:column;max-height:calc(100% - 72px);overflow:hidden;color-scheme:light;--line:#d5dbe0;--mut:#55626d;--bg:#fff}#pn[hidden],#d:not([hidden])~#pn{display:none}#pt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;background:none;border:0;text-align:left;padding:8px 14px;min-height:56px;flex:none}#ps b{display:block;font-size:18px;line-height:1.2}#ps small{font:400 15px Barlow,sans-serif;color:#55626d}#pe{flex:none;text-decoration:underline;text-underline-offset:3px}'
  '#pw p{margin:0;background:#d81f26;color:#fff;padding:8px 14px;font-size:15px}#pk{display:flex;gap:6px;overflow-x:auto;padding:2px 10px 10px;flex:none}#pk button{flex:none;display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #c5cdd3;border-radius:22px;padding:0 13px 0 7px}#pk i{width:28px;height:28px;border-radius:14px;color:#fff;font-style:normal;display:grid;place-items:center}#pn #ro{display:none;margin:0;padding:0 14px 14px;overflow:auto;overscroll-behavior:contain}#pn.ouv #ro{display:flex;flex-direction:column}#pn #ro>*{flex:none}#pn #ro .st{order:-1}#pn #ro .al{margin-top:14px}#pt[hidden]{display:none}#pn.ouv #pk{display:none}#pn:not(.ouv) #pe::after{content:""}#ro .re{display:none}#ri:empty{display:none}#ri{margin:12px 0 0}'

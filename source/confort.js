@@ -22,7 +22,7 @@ function noms(z,bx){const W=s.clientWidth,H=s.clientHeight,rte=S.length>0;let h=
  croix(bx,libre);
  const pas0=new Set(S.map(q=>q.l!=null?'l'+q.l:'p'+q.t[0][0])),duT=o=>pas0.has(o.li!=null?'l'+o.li:'p'+o.pi),op=rte?.45:1;
  if(rte&&V.k>.5)LM.forEach(({o})=>{if(duT(o))nom(o,1)});
- const lieu=(o,f)=>{const x=X(o.pts[0][0]),y=Y(o.pts[0][1]);if(x>0&&y>0&&x<W&&y<H)pose(o,autour(x,y,o.n,15,700,14*z),o.n,15,o.k==='resto'?'#7a4b00':'#5a1fae',700,f)};
+ const lieu=(o,f)=>{const x=X(o.pts[0][0]),y=Y(o.pts[0][1]);if(x>0&&y>0&&x<W&&y<H)pose(o,autour(x,y,o.n,15,700,14*z),o.n,15,o.k==='resto'?'#7a4b00':o.k==='cam'?'#00566b':'#5a1fae',700,f)};
  if(V.k>.8)pt.forEach(o=>{if(o.k==='resto'&&!off.has(o.k))lieu(o,op)});
  if(V.k>.7)LM.forEach(({o})=>{if(!off.has(o.k)&&!(rte&&duT(o))&&(o.k==='lift'||ptsde(o).L*V.k>50))nom(o,op)});
  if(V.k>.55&&!off.has('alt')&&!off.has('lift'))for(const e of V.k>.8?[1,0]:[1])LA.forEach(o=>{if(!o.alt)return;const q=e?o.pts[o.pts.length-1]:o.pts[0],t=ca(o.alt)+mt(o.alt[e]),a=autour(X(q[0]),Y(q[1]),t,14,700,5);pose(o.n+e,e?[a[1],a[0],...a.slice(2)]:a,t,14,C.alt,700,op)});
@@ -100,7 +100,9 @@ $('sd').onclick=e=>{if(e.target===$('sd'))$('sd').close()};
 let fouv=false,fsel=-1,ftp=null,touv=-1e4;
 // l'appui qui ouvre la fiche ne doit pas toucher un bouton apparu sous le doigt
 document.addEventListener('click',e=>{if(performance.now()-touv<400&&e.target.closest('#d')){e.stopImmediatePropagation();e.preventDefault()}},true);
-function fiche(o,i,tp){if(tp&&(i!==fsel||$('d').hidden))touv=performance.now();if(i!==fsel||$('d').hidden){fouv=false;ftp=null}fsel=i;ftp=tp||ftp;const a=acts(o,ftp),c=o.li!=null?ky(G.l[o.li]):o.pi!=null?ky(G.p[o.pi]):null,x=c&&fer.has(c),l=o.li!=null&&G.l[o.li],plus=!!(o.tx||o.tel),pz=o.pi!=null&&G.p[o.pi].z,az=l?o.tx.split('<br>')[0]:pz?(pz[0]-pz[1]>=20?`De ≈ ${mt(pz[0])} à ≈ ${mt(pz[1])}, dénivelé ${pz[0]-pz[1]} m.`:`Vers ${mt(pz[0])}, presque à plat.`):'',tz=l?o.tx.slice(az.length).replace(/^<br>/,''):o.tx,
+function fiche(o,i,tp){if(tp&&(i!==fsel||$('d').hidden))touv=performance.now();
+ if(o.k==='cam'){fsel=i;ac=null;return`<h3>${o.n}</h3><p>${o.sub}</p><p>${navigator.onLine===false?'<b>Pas de réseau :</b> la webcam ne s’ouvrira pas. ':''}Regardez l’heure de l’image. S’ouvre sur ${site(o.url)}.</p><div class="go fb">${lcam(o,'lc')}</div>`}
+ if(i!==fsel||$('d').hidden){fouv=false;ftp=null}fsel=i;ftp=tp||ftp;const a=acts(o,ftp),c=o.li!=null?ky(G.l[o.li]):o.pi!=null?ky(G.p[o.pi]):null,x=c&&fer.has(c),l=o.li!=null&&G.l[o.li],plus=!!(o.tx||o.tel),pz=o.pi!=null&&G.p[o.pi].z,az=l?o.tx.split('<br>')[0]:pz?(pz[0]-pz[1]>=20?`De ≈ ${mt(pz[0])} à ≈ ${mt(pz[1])}, dénivelé ${pz[0]-pz[1]} m.`:`Vers ${mt(pz[0])}, presque à plat.`):'',tz=l?o.tx.slice(az.length).replace(/^<br>/,''):o.tx,
  al=(o.tx||'').match(/Attention[^.]*\./),tx=al?tz.replace(al[0],'').replace(/<br>$/,'').trim():tz,ht=ac&&/, arrivée$/.test(ac.l),
  fm=rem(c),no=ac?'':a.slice(fm.length),
  pt=ac&&ac.p==null&&ac.l!==o.n?`<p>Point choisi pour l’itinéraire : ${ac.l}.</p>`:'';
