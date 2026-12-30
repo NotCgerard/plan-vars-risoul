@@ -18,7 +18,9 @@ const VILL=[[262,452],[474,706],[1358,556]],CHA=(x,y,k)=>`<g transform="translat
 gVil.innerHTML=VILL.map(()=>'<g>'+CHA(-17,1,.85)+CHA(15,2,.9)+CHA(0,5,1.1)+'</g>').join('');
 // tracés mesurés une fois
 const mesure=a=>{const c=[0];for(let i=1;i<a.length;i++)c.push(c[i-1]+Math.hypot(a[i][0]-a[i-1][0],a[i][1]-a[i-1][1]));return c};
-const LIG=G.l.map(l=>({l,a:l.pts,c:mesure(l.pts),ty:/télémix|télépulsé/.test(l.t)?'cab':/téléski/.test(l.t)?'ski':'sie',b:[Math.min(...l.pts.map(p=>p[0])),Math.min(...l.pts.map(p=>p[1])),Math.max(...l.pts.map(p=>p[0])),Math.max(...l.pts.map(p=>p[1]))]}));
+// même courbe que celle dessinée par sm() : les sièges et le skieur restent exactement sur le trait
+const lisse=a=>{if(a.length<3)return a;const o=[a[0]];let d=a[0];for(let i=1;i<a.length-1;i++){const p=a[i],q=a[i+1],e=i===a.length-2?q:[(p[0]+q[0])/2,(p[1]+q[1])/2],n=Math.min(12,Math.max(3,Math.ceil(Math.hypot(e[0]-d[0],e[1]-d[1])/6)));for(let k=1;k<=n;k++){const t=k/n,u=1-t;o.push([u*u*d[0]+2*u*t*p[0]+t*t*e[0],u*u*d[1]+2*u*t*p[1]+t*t*e[1]])}d=e}return o};
+const LIG=G.l.map(l=>({l,a:lisse(l.pts)})).map(({l,a})=>({l,a,c:mesure(a),ty:/télémix|télépulsé/.test(l.t)?'cab':/téléski/.test(l.t)?'ski':'sie',b:[Math.min(...l.pts.map(p=>p[0])),Math.min(...l.pts.map(p=>p[1])),Math.max(...l.pts.map(p=>p[0])),Math.max(...l.pts.map(p=>p[1]))]}));
 const surl=(a,c,d)=>{for(let i=1;i<a.length;i++)if(d<=c[i]||i===a.length-1){const f=Math.min(1,(d-c[i-1])/((c[i]-c[i-1])||1));return[a[i-1][0]+(a[i][0]-a[i-1][0])*f,a[i-1][1]+(a[i][1]-a[i-1][1])*f,Math.atan2(a[i][1]-a[i-1][1],a[i][0]-a[i-1][0])]}};
 // 0 : fermée, 1 : à l'arrêt (hors horaires, bulletin ancien ou ouverture non confirmée), 2 : tourne
 function etatl(l,h){const c=ky(l),e=B.et?.[c],m=t=>{const[a,b]=t.split(':');return+a+b/60};if(fer.has(c))return 0;if(!e||B.vieux?.()||e[0]==='P')return 1;return h>=m(l.o)&&h<m(l.f)?2:1}
@@ -35,7 +37,7 @@ const ASSIS='<path d="M-11-19V7H11" fill="none" stroke="#14202b" stroke-width="2
 gSk.innerHTML='<circle r="25" fill="#ffd65c" stroke="#14202b" stroke-width="2.500"/><g></g>';gSk.style.display='none';
 let traj=null,tsk=0,mode='';
 function skieur(){const on=PRF.an&&S.length&&rt<0;gSk.style.display=on?'':'none';if(!on){traj=null;return}
- if(!traj||traj.S!==S){let u=0;const T=S.flatMap(z=>z.g.map(a=>{const c=mesure(a),L=c[c.length-1],l=z.l!=null,q={a,c,L,l,t0:u};u+=Math.max(L,30)*(l?.38:1);q.t1=u;return q}));traj={S,T,u,d:Math.min(20,Math.max(6,4+S.length*1.6))};tsk=0}
+ if(!traj||traj.S!==S){let u=0;const T=S.flatMap(z=>z.g.map(a0=>{const a=lisse(a0),c=mesure(a),L=c[c.length-1],l=z.l!=null,q={a,c,L,l,t0:u};u+=Math.max(L,30)*(l?.38:1);q.t1=u;return q}));traj={S,T,u,d:Math.min(20,Math.max(6,4+S.length*1.6))};tsk=0}
  const f=Math.min(.9999,Math.max(0,(tsk%(traj.d+1.8)-.5)/traj.d)),u=f*traj.u,q=traj.T.find(q=>u<=q.t1)||traj.T.at(-1),[x,y,an]=surl(q.a,q.c,(u-q.t0)/(q.t1-q.t0)*q.L),dg=Math.cos(an)<0?-1:1,pe=q.l?0:Math.max(-32,Math.min(32,Math.atan(Math.tan(an))*57.3))*dg;
  gSk.setAttribute('transform',`translate(${X(x).toFixed(1)} ${(Y(y)-15).toFixed(1)}) scale(.8)`);const m=q.l?'a':'g',i=gSk.lastChild;if(mode!==m){mode=m;i.innerHTML=m==='a'?ASSIS:GLISSE}i.setAttribute('transform',`scale(${dg} 1) rotate(${pe.toFixed(0)})`)}
 // appelé à chaque dessin du plan et à chaque image de l'animation

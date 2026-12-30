@@ -19,3 +19,5 @@ html:not(.plein) #to{bottom:calc(78px + env(safe-area-inset-bottom))}
 #br{max-width:1240px;margin-inline:auto;box-sizing:border-box}@media(min-width:800px) and (min-height:481px){#ht{display:flex;align-items:center;max-width:1240px;width:100%;margin:auto}#ht>.w{flex:1.4}#ht #bw{flex:1}#br{padding:10px 16px 8px 0}}
 /* nuages plus discrets la nuit */
 .nu ellipse{fill:light-dark(#fff,#8fa9c6)}.nu{opacity:1}
+/* la marge du bas de l'iPhone est déjà dans la barre d'onglets */
+body{padding-bottom:0!important}
