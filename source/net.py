@@ -112,6 +112,8 @@ def main():
         out.append(p)
     if __import__('os').path.exists('pousse.json'):
         for i,v in json.load(open('pousse.json')).items(): out[int(i)]['d']=v
+    if __import__('os').path.exists('altp.json'):
+        for i,v in json.load(open('altp.json')).items(): out[int(i)]['z']=v
     G=dict(p=out,l=g['l'])
     for l in G['l']: l['r']=LF[l['n']]
     G['poi']={n:('@'+n if isinstance(v,tuple) else v) for n,v in PO.items()}; G['tw']={n:[v[0],v[1],v[2]-Y] for n,v in TW.items()}
