@@ -51,4 +51,4 @@ jobs:
         run: |
           N=$(gh run list -w veille.yml -L 20 --json status -q '[.[]|select(.status!="completed")]|length')
           echo "veilles actives : $N"
-          if [ "$N" = 0 ]; then gh workflow run veille.yml; fi
+          if [ "$N" = 0 ]; then gh workflow run veille.yml --ref main; fi
