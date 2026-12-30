@@ -10,7 +10,10 @@ const bascule=c=>{const x=!fer.has(c);if(x===base.has(c))delete man[c];else man[
 try{const m=JSON.parse(localStorage.getItem('vr-ferm'));if(m?.j===jour()&&m.v===3){man=m.man||{};Object.assign(R,{a:m.a,b:m.b,mx:m.mx??2,tk:!!m.tk})}}catch{}
 refer();
 const gard=()=>{try{localStorage.setItem('vr-ferm',JSON.stringify({j:jour(),v:3,man,a:R.a,b:R.b,mx:R.mx,tk:R.tk}))}catch{}};
-const avis=(k,u)=>{if(!B.et||u)return'';const e=B.et[k],t=!e?'Absent du bulletin : seul le balisage fait foi':e[0]==='O'?'Ouvert au bulletin':e[0]==='P'?'Ouverture prévue, pas encore confirmée':'Fermé au bulletin, rouvert par vous';return`</p><p><b>${t}${e?.[1]?` (${e[1]})`:''}.</b>`};
+// remarque du bulletin ; état d'origine ouvert ou prévu mais classé fermé = une partie seulement est fermée
+const cite=c=>B.com[c]?`« ${B.com[c][0].toUpperCase()+B.com[c].slice(1)} »`:'',partie=c=>{const e=B.et?.[c];return!!e&&e[0]==='F'&&(e[4]==='O'||e[4]==='P')};
+const rem=c=>!c?'':fer.has(c)?`<p><b>Marquée fermée</b>${partie(c)?` : ouverte en partie seulement. Bulletin : ${cite(c)}. Évitée par les itinéraires.`:B.com[c]?` (${B.com[c]}${B.quand})`:''}</p>`:B.com[c]?`<p><b>${partie(c)?'Attention, partie fermée':'Remarque du bulletin'} :</b> ${cite(c)}</p>`:'';
+const avis=(k,u)=>{if(!B.et||u)return'';const e=B.et[k],t=!e?'Absent du bulletin : seul le balisage fait foi':e[0]==='O'?'Ouvert au bulletin':e[0]==='P'?'Ouverture prévue, pas encore confirmée':partie(k)?'Partie fermée au bulletin, rouvert par vous':'Fermé au bulletin, rouvert par vous';return`</p><p><b>${t}${e?.[1]?` (${e[1]})`:''}.</b>`};
 const cum=a=>{const c=[0];for(let i=1;i<a.length;i++)c.push(c[i-1]+Math.hypot(a[i][0]-a[i-1][0],a[i][1]-a[i-1][1]));return c};
 const cut=(a,s,e)=>{const c=cum(a),at=v=>{for(let i=1;i<a.length;i++)if(v<=c[i]){const f=(v-c[i-1])/((c[i]-c[i-1])||1);return[a[i-1][0]+(a[i][0]-a[i-1][0])*f,a[i-1][1]+(a[i][1]-a[i-1][1])*f]}return a[a.length-1]};return[at(s),...a.filter((_,i)=>c[i]>s+.05&&c[i]<e-.05),at(e)].map(p=>[+p[0].toFixed(1),+p[1].toFixed(1)])};
 const pos=(a,q)=>{const c=cum(a);let b=[1e9,0];for(let i=1;i<a.length;i++){const u=a[i-1],v=a[i],L=(v[0]-u[0])**2+(v[1]-u[1])**2;if(!L)continue;const t=Math.max(0,Math.min(1,((q[0]-u[0])*(v[0]-u[0])+(q[1]-u[1])*(v[1]-u[1]))/L)),d=Math.hypot(u[0]+t*(v[0]-u[0])-q[0],u[1]+t*(v[1]-u[1])-q[1]);if(d<b[0])b=[d,c[i-1]+t*Math.sqrt(L)]}return b[1]};
@@ -52,7 +55,7 @@ function point(o,tp){if(o.li!=null){const l=G.l[o.li],a=o.pts[0],b=o.pts[o.pts.l
  const n=G.poi[o.n];return n?{l:o.n,n:[n]}:null}
 let ac=null;
 function acts(o,tp){ac=point(o,tp);const c=o.li!=null?ky(G.l[o.li]):o.pi!=null?ky(G.p[o.pi]):null,x=c&&fer.has(c);
- return(x?`<p><b>Marquée fermée</b>${B.com[c]?` (${B.com[c]}${B.quand})`:''}</p>`:'')+(ac?`<div class="go">${ac.p!=null||ac.l===o.n?'':`<p style="width:100%;margin:0">${ac.l}</p>`}<button class="g1" data-r="a">Partir d’ici</button><button class="g1" data-r="b">Aller ici</button>${c?`<button data-f="${c}">${x?'Rouvrir':'Marquer fermée'}</button>`:''}</div>`:`<p>${o.pi!=null?'Sens de circulation incertain : non utilisé pour les itinéraires.':'Hors des pistes damées : pas d’itinéraire à ski.'}</p>`)}
+ return rem(c)+(ac?`<div class="go">${ac.p!=null||ac.l===o.n?'':`<p style="width:100%;margin:0">${ac.l}</p>`}<button class="g1" data-r="a">Partir d’ici</button><button class="g1" data-r="b">Aller ici</button>${c?`<button data-f="${c}">${x?'Rouvrir':'Marquer fermée'}</button>`:''}</div>`:`<p>${o.pi!=null?'Sens de circulation incertain : non utilisé pour les itinéraires.':'Hors des pistes damées : pas d’itinéraire à ski.'}</p>`)}
 const hh=t=>t.replace(/^0/,'').replace(':','h');
 function form(){$('ia').value=R.a?.l||'';$('ib').value=R.b?.l||'';$('mx').value=R.mx;$('tk').checked=R.tk;$('fs').textContent=`Fermetures prises en compte (${fer.size})`;$('fl').innerHTML=[...fer].map(c=>{const[s0,n0]=c.split('|'),n=n0.replace('↑','');return`<button data-f="${c}" aria-label="Rouvrir ${n}">${n}, ${n0[0]==='↑'?'remontée, ':''}${s0}${B.com[c]?` (${B.com[c]})`:''}${man[c]?' (signalée par vous)':''} ×</button>`}).join('')||'<p>Aucune.</p>'}
 let S=[];

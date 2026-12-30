@@ -1,5 +1,5 @@
 // Bulletins factices, même structure que les vrais (icône de type, nom, horaires, remarque, icône d'état)
-import {analyse, NOMS} from './lire.mjs';
+import {analyse, NOMS, partiel} from './lire.mjs';
 import assert from 'node:assert/strict';
 export const page = (lignes, maj = '29/12/2026 à 08:16') => `<html><script>var a='image/type/x'</script><div>Mise à jour le ${maj}</div>` + lignes.map(([n, st, t = 'A-B', h = '', c = '']) =>
   `<div class="l" title='${n}'><img src="https://bulletin.lumiplan.pro/image/type/${t}.svg"><div><div>${n.replace(/&/g, '&amp;')}</div>${h ? `<div>${h}</div>` : ''}</div>${c ? `<div>${c}</div>` : ''}<img src="image/damage/0.svg"><img src="https://bulletin.lumiplan.pro/image/etats/${st}.svg"></div>`).join('\n') + '<div><img src="image/type/A.svg"> Légende <img src="image/etats/O.svg"> Ouvert <img src="image/etats/F.svg"> Fermé</div></html>';
@@ -17,8 +17,13 @@ export const lignes = (s, d = {}) => Object.keys(NOMS[s]).map(n => { const [st =
 {
   const a = analyse(page(lignes('Risoul', {'r12 melezet': ['P', "jusqu'au pylône 5"], 'plate de la nonne': ['P', 'partie haute réservée ESF/Club des sports'], 'cotes de berge': ['P', 'Partie basse'], 'r16 bergerie': ['XX']})), 'Risoul');
   assert.deepEqual(a.manquants, []); assert.equal(a.e['Risoul|↑R12 Mélézet'][0], 'F'); assert.equal(a.e['Risoul|Plate de la Nonne'][0], 'F');
-  assert.equal(a.e['Risoul|Côte Berge'][0], 'P'); assert.equal(a.e['Risoul|↑R16 Bergerie'][0], 'F'); // état inconnu = fermé
+  assert.deepEqual(a.e['Risoul|Côte Berge'].filter((_, i) => i === 0 || i === 4), ['F', 'P']); // partie basse seulement = évitée
+  assert.equal(a.e['Risoul|↑R16 Bergerie'][0], 'F'); // état inconnu = fermé
 }
+for (const t of ['1ER MUR FERME DE B19 À B14', 'Partie haute fermée', 'mur fermé', 'Partie basse', "jusqu'au pylône 5", 'réservé ESF', 'fermeture à 15h, haut fermé', 'ouverture partielle']) assert.ok(partiel(t), t);
+for (const t of ['', 'Fermeture à 15h30', 'ferme à 15h', 'neige dure', 'damée cette nuit', 'fermeture 16:00', 'partie basse non damée', 'damée en partie']) assert.ok(!partiel(t), t);
+{ const a = analyse(page(lignes('Vars', {sagnes: ['O', '1ER MUR FERME DE B19 À B14'], vallon: ['O', 'neige dure']})), 'Vars');
+  assert.deepEqual(a.e['Vars|Sagnes'], ['F', '1er mur ferme de b19 à b14', '', '', 'O']); assert.equal(a.e['Vars|Vallon'][0], 'O'); }
 assert.throws(() => analyse('<html>panne</html>', 'Vars'));
 assert.ok(analyse(page(lignes('Vars').slice(0, 20)), 'Vars').manquants.length > 10);
 console.log('analyseur : tests réussis');

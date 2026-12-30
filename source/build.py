@@ -92,6 +92,9 @@ r('#to{position:fixed','@media(max-height:480px) and (orientation:landscape){.pl
 r("else{show(-1);$('it').scrollIntoView({block:'start'})}}","else{show(-1);if(racine.classList.contains('plein'))dis(R.a?'Départ choisi. Touchez maintenant l’arrivée.':'Arrivée choisie. Touchez maintenant le départ.');else $('it').scrollIntoView({block:'start'})}}")
 r("form();calc();if(d?.V){","form();calc();reprend();if(rt>=0)first=false;if(d?.V&&rt<0){")
 import datetime,zoneinfo
+_a='<li><b>Raccord laissé de côté :</b>'
+assert t.count(_a)==1
+t=t.replace(_a,"<li><b>Pistes ouvertes en partie :</b> quand une remarque du bulletin annonce une partie fermée, la piste est classée fermée et les itinéraires l’évitent. Sa fiche cite la remarque. Vous pouvez la rouvrir.</li>\n"+_a)
 VN=open('/home/claude/pages/VERSION').read().strip();VD=datetime.datetime.now(zoneinfo.ZoneInfo('Europe/Paris')).strftime('%d/%m/%Y à %Hh%M')
 r('<script>\n{\n',f'<p class="w" style="color:var(--mut)">Tracés réels utilisés pour la position : <a href="https://www.openstreetmap.org/copyright">© les contributeurs d’OpenStreetMap</a>, licence ODbL. Passages plats et remontées calculés d’après le relief de l’IGN, via Mapterhorn. La position reste sur votre téléphone.</p><p class="w" id="ver" style="padding-bottom:24px;color:var(--mut)">Version {VN}, du {VD}</p>\n<script>\n{{\n')
 # ---- trois onglets : Plan, Itinéraire, Infos

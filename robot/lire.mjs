@@ -24,6 +24,9 @@ export const NOMS = {
     'R1 Télépulsé':'↑R1 Télépulsé','R2 Clos du Vallon':'↑R2 Clos du Vallon','R3 Homme de Pierre':'↑R3 Homme de Pierre','R4 Mélézet':'↑R4 Mélézet','R5 Plate':'↑R5 Plate de la Nonne','R6 Peyrefolle':'↑R6 Peyrefolle','R7 Razis':'↑R7 Razis','R8 Pré du Bois':'↑R8 Pré du Bois',
     'R9 Clos Chardon':'↑R9 Clos Chardon','R12 Mélézet':'↑R12 Mélézet','R13 Orée du Bois':'↑R13 Orée du Bois','R14 Pelinche':'↑R14 Pélinche','R15 Combals':'↑R15 Combals','R16 Bergerie':'↑R16 Bergerie'}).map(([a, b]) => [nz(a), b]))};
 
+// remarque annonçant qu'une partie seulement est utilisable ; une simple heure de fermeture ne compte pas
+export const partiel = com => { const t = com.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), u = t.replace(/\bferm(e|ent|eture|era|eront)?\b\s*(a|:|des|vers|exceptionnellement a|anticipee a)?\s*\d{1,2}\s*(h|:)\s*(\d\d)?/g, ' '); return /pylone|reserv|ferm|interdit/.test(u) || /partie|partiel/.test(u) && !/\b(dame|damage|bosse)/.test(u); };
+
 export function analyse(html, station) {
   html = html.replace(/<!--[\s\S]*?-->|<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, '');
   const m = dec(html.replace(/<[^>]+>/g, ' ')).match(/Mise\s+à\s+jour\s+le\s+(\d\d)\/(\d\d)\/(\d{4})\s+à\s+(\d\d):(\d\d)/i) || dec(html.replace(/<[^>]+>/g, ' ')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/Mise\s+a\s+jour\s+le\s+(\d\d)\/(\d\d)\/(\d{4})\s+a\s+(\d\d):(\d\d)/i);
@@ -40,7 +43,7 @@ export function analyse(html, station) {
     const n = nz(nom);
     if (n === 'liaison vars risoul' || n === 'risoul vars') { liaison = st; continue; }
     const cle = C[n]; if (!cle) { inconnus.push(nom); continue; }
-    const etat = st === 'O' || st === 'P' ? st : 'F', part = /pyl[oôÔ]ne|r[ée]serv/i.test(com);
+    const etat = st === 'O' || st === 'P' ? st : 'F', part = partiel(com);
     const v = [part ? 'F' : etat, com.toLowerCase(), h?.[1] || '', h?.[2] || '', st];
     const k = station + '|' + cle;
     // deux téléskis de Crévoux : un seul ouvert suffit
