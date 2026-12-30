@@ -89,3 +89,15 @@ $('sos').onclick=()=>$('sd').showModal();$('sx').onclick=()=>$('sd').close();
    e=>{if(mieux&&e.code!==1)return;fin();dit(e.code===1?'Localisation refusée. Autorisez-la dans les réglages du téléphone. N’attendez pas la position pour appeler.':'Position introuvable pour le moment. Déplacez-vous à découvert. N’attendez pas la position pour appeler.')},{enableHighAccuracy:true,maximumAge:0,timeout:28000})};
  $('sd').addEventListener('close',()=>{fin();zg.innerHTML='';$('gb').disabled=false;$('gb').textContent='Afficher ma position GPS'})}
 $('sd').onclick=e=>{if(e.target===$('sd'))$('sd').close()};
+// fiche d'un lieu : courte par défaut, complète avec « Détails » ; les alertes restent toujours visibles
+let fouv=false,fsel=-1,ftp=null,touv=-1e4;
+// l'appui qui ouvre la fiche ne doit pas toucher un bouton apparu sous le doigt
+document.addEventListener('click',e=>{if(performance.now()-touv<400&&e.target.closest('#d')){e.stopImmediatePropagation();e.preventDefault()}},true);
+function fiche(o,i,tp){if(tp&&(i!==fsel||$('d').hidden))touv=performance.now();if(i!==fsel||$('d').hidden){fouv=false;ftp=null}fsel=i;ftp=tp||ftp;const a=acts(o,ftp),c=o.li!=null?ky(G.l[o.li]):o.pi!=null?ky(G.p[o.pi]):null,x=c&&fer.has(c),l=o.li!=null&&G.l[o.li],plus=!!(o.tx||o.tel),
+ al=(o.tx||'').match(/Attention[^.]*\./),tx=al?o.tx.replace(al[0],'').trim():o.tx,ht=ac&&/, arrivée$/.test(ac.l),
+ fm=x?a.match(/^<p><b>Marquée fermée.*?<\/p>/)[0]:'',no=ac?'':a.slice(fm.length),
+ pt=ac&&ac.p==null&&ac.l!==o.n?`<p>Point choisi pour l’itinéraire : ${ac.l}.</p>`:'';
+ return`<h3>${o.n}</h3>${plus&&!fouv?`<p class="fc">${l?`${ht?'En haut':'En bas'} de la remontée, ferme à ${hh(l.f)}`:o.sub}</p>`:`<p>${o.sub}</p>`}${fm}${al?`<p><b>${al[0]}</b></p>`:''}${plus?`<div id="fd"${fouv?'':' hidden'}>${tx?`<p>${tx}</p>`:''}${o.tel?`<p>${T(o.tel)}</p>`:''}${pt}${c?`<div class="go"><button data-f="${c}">${x?'Rouvrir':'Marquer fermée'}</button></div>`:''}</div>`:''}${no}<div class="go fb">${ac?'<button class="g1" data-r="a">Partir d’ici</button><button class="g1" data-r="b">Aller ici</button>':''}${plus?`<button id="fp" aria-expanded="${fouv}" aria-controls="fd">${fouv?'Réduire':'Détails'}</button>`:c?`<button data-f="${c}">${x?'Rouvrir':'C’est fermé'}</button>`:''}</div>`}
+// le point touché ne reste jamais caché derrière la fiche
+function degage(o){const d=$('d'),H=s.clientHeight,m=ftp||(o.pts.length>1?mid(o.pts):o.pts[0]);if(d.offsetWidth<s.clientWidth*.6)return;const y=(m[1]-V.y)*V.k+H/2,lim=Math.max(50,H-d.offsetHeight-34);if(y>lim&&y<H+5){V.y+=(y-lim)/V.k;go()}}
+$('d').addEventListener('click',e=>{if(!e.target.closest('#fp')||sel<0)return;fouv=!fouv;show(sel,false,ftp);$('fp')?.focus({preventScroll:true});$('d').scrollTop=0});
