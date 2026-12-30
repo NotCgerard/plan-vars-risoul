@@ -101,3 +101,10 @@ function fiche(o,i,tp){if(tp&&(i!==fsel||$('d').hidden))touv=performance.now();i
 // le point touché ne reste jamais caché derrière la fiche
 function degage(o){const d=$('d'),H=s.clientHeight,m=ftp||(o.pts.length>1?mid(o.pts):o.pts[0]);if(d.offsetWidth<s.clientWidth*.6)return;const y=(m[1]-V.y)*V.k+H/2,lim=Math.max(50,H-d.offsetHeight-34);if(y>lim&&y<H+5){V.y+=(y-lim)/V.k;go()}}
 $('d').addEventListener('click',e=>{if(!e.target.closest('#fp')||sel<0)return;fouv=!fouv;show(sel,false,ftp);$('fp')?.focus({preventScroll:true});$('d').scrollTop=0});
+
+// Filtres et Secteurs : un seul volet ouvert, un appui à côté le referme sans rien toucher d'autre
+function volet(b){for(const[x,p]of[['bf','pf'],['bs','pz']]){const o=x===b&&$(p).hidden;$(p).hidden=!o;$(x).setAttribute('aria-expanded',o)}$('bk').hidden=$('pf').hidden&&$('pz').hidden}
+$('bf').onclick=()=>volet('bf');$('bs').onclick=()=>volet('bs');$('bk').onclick=()=>volet();
+$('gi').onclick=()=>{volet();$('it').scrollIntoView({block:'start'})};
+$('ft').onclick=()=>{F.forEach(f=>off.delete(f[0]));chips();go()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('bk').hidden){const b=$('pf').hidden?'bs':'bf';volet();$(b).focus()}});
