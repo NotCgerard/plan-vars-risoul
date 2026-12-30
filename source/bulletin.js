@@ -5,7 +5,7 @@ const quand=m=>{const d=new Date(m),j=d.toLocaleDateString('sv')===jour(),h=`${d
 const vieux=()=>!E||['Vars','Risoul'].some(s=>!E.st[s]||!quand(E.st[s].maj).j);
 function applique(e){E=e;base=new Set(F0.filter(k=>!e.st[k.split('|')[0]]));B.com={};for(const k of base)if(NO[k])B.com[k]=NO[k];
  for(const k in e.e){const[x,c]=e.e[k];if(x==='F')base.add(k);if(c)B.com[k]=c}
- B.et=e.e;B.li=e.li||{};B.quand='';B.ref='horaire du bulletin';
+ B.vieux=vieux;B.et=e.e;B.li=e.li||{};B.quand='';B.ref='horaire du bulletin';
  for(const l of G.l){const v=e.e[ky(l)],ok=t=>/^([01]\d|2[0-3]):[0-5]\d$/.test(t);if(v&&ok(v[2])&&ok(v[3])){l.o=v[2];l.f=v[3]}const o=txl(l);if(o)o.tx=o.tx.replace(/<br>[^<]*à [^<]*\([^<]*\)/,`<br>${hm(l.o)} à ${hm(l.f)} (bulletin des stations)`)}
  tabl();$('hr').textContent='Horaires du dernier bulletin reçu.';refer()}
 const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');

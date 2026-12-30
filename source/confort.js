@@ -94,6 +94,7 @@ $('sos').onclick=()=>$('sd').showModal();$('sx').onclick=()=>$('sd').close();
   tg=setTimeout(()=>{if(!mieux){fin();dit('Pas de position reçue. Vérifiez que la localisation est autorisée dans les réglages du téléphone. N’attendez pas la position pour appeler.')}},30000);
   id=navigator.geolocation.watchPosition(p=>{const vieux=mieux&&p.timestamp-mieux.timestamp>20000;if(!mieux||vieux||p.coords.accuracy<=mieux.coords.accuracy){mieux=p;montre()}$('gb').disabled=false;$('gb').textContent='Relancer la recherche'},
    e=>{if(mieux&&e.code!==1)return;fin();dit(e.code===1?'Localisation refusée. Autorisez-la dans les réglages du téléphone. N’attendez pas la position pour appeler.':'Position introuvable pour le moment. Déplacez-vous à découvert. N’attendez pas la position pour appeler.')},{enableHighAccuracy:true,maximumAge:0,timeout:28000})};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&id!=null){fin();$('gb').disabled=false;$('gb').textContent='Relancer la recherche';if(!mieux)zg.innerHTML=''}});
  $('sd').addEventListener('close',()=>{fin();zg.innerHTML='';$('gb').disabled=false;$('gb').textContent='Afficher ma position GPS'})}
 $('sd').onclick=e=>{if(e.target===$('sd'))$('sd').close()};
 // fiche d'un lieu : courte par défaut, complète avec « Détails » ; les alertes restent toujours visibles
@@ -116,7 +117,7 @@ function volet(b){for(const[x,p]of[['bf','pf'],['bs','pz']]){const o=x===b&&$(p)
 $('bf').onclick=()=>volet('bf');$('bs').onclick=()=>volet('bs');$('bk').onclick=()=>volet();
 // onglets : le plan reste en place dessous, les deux autres écrans le recouvrent
 function onglet(k){volet();const p=$('tb').querySelector('[aria-selected=true]').dataset.o;for(const b of $('tb').children)b.setAttribute('aria-selected',b.dataset.o===k);
- $('vi').hidden=k!=='itin';$('vf').hidden=k!=='infos';$('cp').inert=k!=='plan';if(p===k&&k!=='plan')$(k==='itin'?'vi':'vf').scrollTo({top:0,behavior:'smooth'});go()}
+ $('vi').hidden=k!=='itin';$('vf').hidden=k!=='infos';$('cp').inert=k!=='plan';anime();if(p===k&&k!=='plan')$(k==='itin'?'vi':'vf').scrollTo({top:0,behavior:'smooth'});go()}
 $('tb').onclick=e=>{const b=e.target.closest('button');if(b)onglet(b.dataset.o)};
 $('ft').onclick=()=>{F.forEach(f=>off.delete(f[0]));chips();go()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('bk').hidden){const b=$('pf').hidden?'bs':'bf';volet();$(b).focus()}});
@@ -125,14 +126,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('bk').hidden){co
 {let v='';try{v=localStorage.getItem('vr-theme')||''}catch{}
  const note=(x,ok=true)=>$('tn').textContent=(x==='light'?'Toujours clair, plus lisible en plein soleil.':x==='dark'?'Toujours sombre. Les pistes gardent leur fond blanc.':'Suit le réglage de votre téléphone.')+(ok?'':' Ce choix ne pourra pas être gardé sur cet appareil.');
  if(v!=='light'&&v!=='dark')v='';document.querySelector(`#th [value="${v}"]`).checked=true;note(v);
- $('th').onchange=e=>{const x=e.target.value;theme(x);let ok=true;try{x?localStorage.setItem('vr-theme',x):localStorage.removeItem('vr-theme')}catch{ok=false}note(x,ok)};
+ $('th').onchange=e=>{const x=e.target.value;theme(x);ciel();let ok=true;try{x?localStorage.setItem('vr-theme',x):localStorage.removeItem('vr-theme')}catch{ok=false}note(x,ok)};
  $('rg').onclick=()=>$('pr').showModal();$('px').onclick=()=>$('pr').close();$('pr').onclick=e=>{if(e.target===$('pr'))$('pr').close()}}
 
 {const garde=()=>{try{localStorage.setItem('vr-regl',JSON.stringify(PRF))}catch{}},coche=(n,v)=>document.querySelector(`#pr [name=${n}][value="${v}"]`).checked=true;
  $('pe0').innerHTML=SE.map(a=>`<option value="${a[0]}">${a[0]}${a[0]==='Tout'?' (par défaut)':''}</option>`).join('');if(!SE.some(a=>a[0]===PRF.se))PRF.se='Tout';
  const taille=()=>$('pq').textContent=PRF.ts===1?'Taille conseillée. S’applique aux noms du plan et aux textes.':'Noms plus lisibles, mais moins nombreux sur le plan. Touchez « Normale » pour revenir à la taille conseillée.';
  const itin=()=>{if(rt>=0){attente=true;$('pi').textContent='Enregistré. Pris en compte à la fin de l’itinéraire en cours.'}else{R.mx=PRF.mx;R.tk=PRF.tk;form();calc()}garde()};
- coche('pm',PRF.mx);coche('ps0',PRF.ts);$('pt0').checked=PRF.tk;$('pl0').checked=PRF.lt;$('pe0').value=PRF.se;taille();
+ coche('pm',PRF.mx);coche('ps0',PRF.ts);$('pt0').checked=PRF.tk;$('pl0').checked=PRF.lt;$('pa0').checked=PRF.an;$('pe0').value=PRF.se;taille();
  $('pm').onchange=e=>{PRF.mx=+e.target.value;itin()};$('pt0').onchange=e=>{PRF.tk=e.target.checked;itin()};
  $('ps0').onchange=e=>{PRF.ts=+e.target.value;tailles();taille();garde();panneau();go()};
+ $('pa0').onchange=e=>{PRF.an=e.target.checked;garde();anime()};
  $('pl0').onchange=e=>{PRF.lt=e.target.checked;garde();panneau();go()};$('pe0').onchange=e=>{PRF.se=e.target.value;garde()}}
