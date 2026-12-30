@@ -42,8 +42,10 @@ JS=open('route.js').read()
 r("const F=[['resto','Restaurants']",JS+"\nconst F=[['resto','Restaurants']")
 r("let first=true;const start=d=>{if(d?.V){","let first=true;const start=d=>{if(d?.R){R.a=d.R.a;R.b=d.R.b;R.mx=d.R.mx;R.tk=d.R.tk;if(d.R.man){man=d.R.man;refer()}}form();calc();if(d?.V){")
 r("({V,q:q.value,off:[...off]})","({V,q:q.value,off:[...off],R:{a:R.a,b:R.b,mx:R.mx,tk:R.tk,man}})")
-r('<li><b>Couleurs connues par le plan seul','''<li><b>Itinéraires :</b> chaque raccord entre pistes a été saisi un par un, à partir du plan officiel et de ses flèches. Il a été recoupé avec la carte OpenSnowMap, ses courbes de niveau et les altitudes des gares. Aucun trajet n’a été essayé sur place. Le balisage et les pisteurs priment toujours.</li>
-<li><b>Raccords laissés de côté :</b> faute de sens certain, le calcul n’emprunte pas la liaison rouge entre Coqs et Chardons, la liaison bleue entre le carrefour du col du Vallon et Heureux, ni Lapins depuis le bas des Aigles et Choucas. Il préfère un détour sûr.</li>
+r('<li><b>Couleurs connues par le plan seul','''<li><b>Itinéraires :</b> chaque raccord entre pistes a été saisi un par un, à partir du plan officiel et de ses flèches. Il a été recoupé avec les tracés réels d’OpenStreetMap et le relief de l’IGN, relevé tous les 10 m. Aucun trajet n’a été essayé sur place. Le balisage et les pisteurs priment toujours.</li>
+<li><b>Raccord laissé de côté :</b> faute de certitude, le calcul ne prend pas Lapins depuis le bas des Aigles et Choucas. Il préfère un détour sûr.</li>
+<li><b>Passages à pousser :</b> estimés d’après le relief sans neige. Le damage et la neige peuvent les changer.</li>
+<li><b>Position GPS :</b> rapprochée du tracé réel le plus proche. Entre deux pistes voisines, vérifiez sur les balises. Sagnettes et deux petites liaisons n’ont pas de tracé réel : leur nom ne sort pas.</li>
 <li><b>Couleurs connues par le plan seul''')
 open('tpl.html','w').write(t)
 import json

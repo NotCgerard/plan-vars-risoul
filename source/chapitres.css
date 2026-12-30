@@ -1,0 +1,7 @@
+/* chapitres en cartes */
+section.w:has(>.ch){padding-block:5px!important;border:0!important}
+#ret{background:none!important;color:var(--ink)!important;padding:5px 16px;max-width:1240px;margin:auto;box-sizing:border-box}
+.ch{background:light-dark(#f3f5f7,#1a222b);border-radius:14px;padding:0 16px}.ch[open]{padding-bottom:18px}
+.ch>summary{min-height:56px}.ch>summary h2{font:600 18px/1.25 Barlow,sans-serif}.ch h3{font:600 17px/1.3 Barlow,sans-serif}
+.ch>summary::after{width:8px;height:8px;border-width:0 1.75px 1.75px 0;opacity:.6;margin-right:2px}
+#ret .ch{background:light-dark(#fdf0d9,#2c2414)}#ret h2,#ret h3{color:inherit!important}#ret a{color:var(--link)!important}#ret .w{padding-inline:0;padding-bottom:2px}#ret summary.s{padding:0;margin:0}#ret a[href^="tel"]{white-space:nowrap}
