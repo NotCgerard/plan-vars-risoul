@@ -38,3 +38,17 @@ jobs:
           path: site
       - id: dep
         uses: actions/deploy-pages@v5
+  secours:
+    # relance la veille si elle s'est arrêtée
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          N=$(gh run list -w veille.yml -L 20 --json status -q '[.[]|select(.status!="completed")]|length')
+          echo "veilles actives : $N"
+          if [ "$N" = 0 ]; then gh workflow run veille.yml; fi

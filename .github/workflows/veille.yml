@@ -1,0 +1,33 @@
+name: Veille du bulletin
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: Durée avant relance (essai)
+        default: '320'
+  push:
+    branches: [main]
+    paths: ['robot/veille.mjs', '.github/workflows/veille.yml']
+  schedule:
+    # simple secours : si la veille s'est arrêtée, ce rendez-vous la relance
+    - cron: '23 3,5,9 * * *'
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  # une seule veille à la fois ; la suivante attend la fin de celle en cours
+  group: veille
+  cancel-in-progress: false
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node robot/veille.mjs
+        env:
+          JETON: ${{ github.token }}
+          MINUTES: ${{ inputs.minutes }}
