@@ -35,7 +35,11 @@ t,n=re.subn(r'(<section class="w"[^>]*>)<h2>([^<]*)</h2>(.*?)</section>',pli,t,f
 r('<div id="ret"><div class="w"><div><h2>Ne ratez pas la liaison</h2>','<div id="ret"><details class="ch" data-ch="liaison" open><summary class="s"><h2>Ne ratez pas la liaison</h2></summary><div class="w"><div>')
 i=t.index('<h3>Rentrer à Risoul</h3>');j=t.index('</div></div></div>',i);t=t[:j]+'</div></div></details></div>'+t[j+18:]
 r('contre 2 557 m ailleurs.','contre 2 557 m ailleurs. Ceux des pistes sont calculés d’après le relief de l’IGN et arrondis à 10 m.')
-i=t.index("const bg='");j=t.index("';",i);t=t[:i]+"const bg='"+json.load(open(W+'decor.json'))['F']+t[j:]
+i=t.index("const bg='");j=t.index("';",i);from sol import sol
+_F=json.load(open(W+'decor.json'))['F'];_k=_F.index('<rect x="-3000" y="900"')
+assert _F[_k:].count('style="fill:#fff"')==1
+_F=_F[:_k]+_F[_k:].replace('height="4000" fill="#fff"/>','height="4000" style="fill:var(--n0)"/>').replace('style="fill:#fff"/>','style="fill:var(--n0)"/>'+sol(),1)
+t=t[:i]+"const bg='"+_F+t[j:]
 r('<b>Montagnes grises :</b> simple décor, sans valeur de repère.','<b>Montagnes du fond et ciel :</b> décor inventé, sans valeur de repère.')
 t=t.replace('</head>','<style>'+open('chapitres.css').read()+open('onglets.css').read()+'</style></head>',1)
 r("const R={a:null,b:null,mx:2,tk:false,w:null}","const R={a:null,b:null,mx:PRF.mx,tk:PRF.tk,w:null}")
@@ -107,6 +111,8 @@ import datetime,zoneinfo
 _a='<li><b>Raccord laissé de côté :</b>'
 assert t.count(_a)==1
 t=t.replace(_a,"<li><b>Pistes ouvertes en partie :</b> quand une remarque du bulletin annonce une partie fermée, la piste est classée fermée et les itinéraires l’évitent. Sa fiche cite la remarque. Vous pouvez la rouvrir.</li>\n<li><b>Remontées animées :</b> elles tournent d’après le dernier bulletin du jour et les horaires annoncés, pas en direct. Une remontée grise est à l’arrêt ou pas confirmée. Une remontée barrée est fermée.</li>\n"+_a)
+r("e.style.display=off.has(o.k)?'none':'';if(!off.has(o.k))bx.push(","const vu=!off.has(o.k)&&(V.k>=LOIN||N.indexOf(o)===sel);e.style.display=vu?'':'none';if(vu)bx.push(")
+r("function draw(){raf=0;","// en vue d'ensemble : pistes, remontées et fermetures seulement ; les lieux arrivent en zoomant\nconst LOIN=.36;\nfunction draw(){raf=0;")
 VN=open('/home/claude/pages/VERSION').read().strip();VD=datetime.datetime.now(zoneinfo.ZoneInfo('Europe/Paris')).strftime('%d/%m/%Y à %Hh%M')
 r('<script>\n{\n',f'<p class="w" style="color:var(--mut)">Tracés réels utilisés pour la position : <a href="https://www.openstreetmap.org/copyright">© les contributeurs d’OpenStreetMap</a>, licence ODbL. Passages plats et remontées calculés d’après le relief de l’IGN, via Mapterhorn. La position reste sur votre téléphone.</p><p class="w" id="ver" style="padding-bottom:24px;color:var(--mut)">Version {VN}, du {VD}</p>\n<script>\n{{\n')
 # ---- trois onglets : Plan, Itinéraire, Infos

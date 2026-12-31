@@ -18,7 +18,7 @@ function noms(z,bx){const W=s.clientWidth,H=s.clientHeight,rte=S.length>0;let h=
  const nom=(o,op)=>pose(o,fil(o),o.n,15,o.k==='lift'?'#3b454e':C[o.k],o.k==='lift'?700:600,op);
  bx.push(...NB);
  if(rte)[[S[0].g[0][0],'Départ'],[S[S.length-1].g.at(-1).at(-1),'Arrivée']].forEach(([p,t])=>{const x=X(p[0]),y=Y(p[1]);bx.push([x-10,y-10,x+10,y+10]);pose(t,autour(x,y,t,17,700,11),t,17,'#14202b',700,1,true)});
- PL.forEach(p=>{if(p[3]){const fs=V.k<.4?14:19,x=X(p[0]),y=Y(p[1]-98);pose(p,[[0,0],[0,-20],[0,20],[0,-40],[0,40],[40,0],[-40,0],[60,22],[60,-22],[0,60],[60,44],[0,80]].map(d=>[x+d[0],y+d[1]]).concat(x>0&&x<W?[0,-20,20,40].map(d=>{const l=larg(p[2],700)*fs*PRF.ts/2+6;return[Math.min(Math.max(x,l),W-l),y+d]}):[]),p[2],fs,'#14202b',700,1,!rte)}});
+ PL.forEach(p=>{if(p[3]){const fs=V.k<.4?14:19,x=X(p[0]),y=Y(p[1]-98);const lp=larg(p[2],700)*fs*PRF.ts/2+6,cx=x>0&&x<W?Math.min(Math.max(x,lp),W-lp)-x:0;pose(V.k<LOIN?'V'+p[2]:p,(V.k<LOIN?[[cx,28],[cx,36],[cx,44],[cx,22]]:[]).concat([[0,0],[0,-20],[0,20],[0,-40],[0,40],[40,0],[-40,0],[60,22],[60,-22],[0,60],[60,44],[0,80]]).map(d=>[x+d[0],y+d[1]]).concat(x>0&&x<W?[0,-20,20,40].map(d=>{const l=larg(p[2],700)*fs*PRF.ts/2+6;return[Math.min(Math.max(x,l),W-l),y+d]}):[]),p[2],fs,'#14202b',700,1,!rte)}});
  croix(bx,libre);
  const pas0=new Set(S.map(q=>q.l!=null?'l'+q.l:'p'+q.t[0][0])),duT=o=>pas0.has(o.li!=null?'l'+o.li:'p'+o.pi),op=rte?.45:1;
  if(rte&&V.k>.5)LM.forEach(({o})=>{if(duT(o))nom(o,1)});
@@ -35,7 +35,7 @@ const LET={verte:'V',bleue:'B',rouge:'R',noire:'N'};let attente=false;
 function lettres(libre,bx,rte){let h='';const W=s.clientWidth,H=s.clientHeight,r=(V.k<.45?6.5:8.5)*PRF.ts,b=([x,y])=>[x-r-1,y-r-1,x+r+1,y+r+1];
  for(const o of N){if(o.pi==null||o.h||off.has(o.k)||ptsde(o).L*V.k<26)continue;const p=ptsde(o).C.map(q=>[X(q[0]),Y(q[1])]).find(q=>q[0]>r&&q[1]>r&&q[0]<W-r&&q[1]<H-r&&libre(b(q)));if(!p)continue;bx.push(b(p));
   h+=`<g opacity="${rte&&!S.some(z=>z.t?.some(t=>t[0]===o.pi))?.4:1}"><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" fill="${C[o.k]}" stroke="#fff" stroke-width="1.500"/><text x="${p[0].toFixed(1)}" y="${(p[1]+r*.45).toFixed(1)}" text-anchor="middle" font-size="${(r*1.35).toFixed(1)}" font-weight="700" fill="#fff" style="stroke:none">${LET[o.k]}</text></g>`}return h}
-function croix(bx,libre){let h='';const W=s.clientWidth,H=s.clientHeight,r=V.k<.4?6:9;for(const o of N){const c=clo(o);if(!c||o.h||off.has(o.k)||!fer.has(c))continue;
+function croix(bx,libre){let h='';const W=s.clientWidth,H=s.clientHeight,r=V.k<LOIN?5:V.k<.45?6.5:9;for(const o of N){const c=clo(o);if(!c||o.h||off.has(o.k)||!fer.has(c))continue;
   const ok=[];for(const p of ptsde(o).C){const x=X(p[0]),y=Y(p[1]);if(x<r||y<r||x>W-r||y>H-r)continue;ok.push([x,y])}
   if(!ok.length)continue;const b=([x,y])=>[x-r-2,y-r-2,x+r+2,y+r+2],q=ok.find(t=>libre(b(t)))||(S.length||V.k<.45?null:ok[0]);if(!q)continue;bx.push(b(q));const a=(r*.42).toFixed(1);
   h+=`<g transform="translate(${q[0].toFixed(1)} ${q[1].toFixed(1)})"><circle r="${r}" fill="#fff" stroke="#b3121a" stroke-width="2"/><path d="M-${a}-${a}L${a} ${a}M${a}-${a}L-${a} ${a}" style="stroke:#b3121a;stroke-width:2.500"/></g>`}
@@ -124,7 +124,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('bk').hidden){co
 
 // paramètres
 {let v='';try{v=localStorage.getItem('vr-theme')||''}catch{}
- const note=(x,ok=true)=>$('tn').textContent=(x==='light'?'Toujours clair, plus lisible en plein soleil.':x==='dark'?'Toujours sombre. Les pistes gardent leur fond blanc.':'Suit le réglage de votre téléphone.')+(ok?'':' Ce choix ne pourra pas être gardé sur cet appareil.');
+ const note=(x,ok=true)=>$('tn').textContent=(x==='light'?'Toujours clair, plus lisible en plein soleil.':x==='dark'?'Toujours sombre. La neige s’adoucit, les pistes gardent leurs couleurs.':'Suit le réglage de votre téléphone.')+(ok?'':' Ce choix ne pourra pas être gardé sur cet appareil.');
  if(v!=='light'&&v!=='dark')v='';document.querySelector(`#th [value="${v}"]`).checked=true;note(v);
  $('th').onchange=e=>{const x=e.target.value;theme(x);ciel();let ok=true;try{x?localStorage.setItem('vr-theme',x):localStorage.removeItem('vr-theme')}catch{ok=false}note(x,ok)};
  $('rg').onclick=()=>$('pr').showModal();$('px').onclick=()=>$('pr').close();$('pr').onclick=e=>{if(e.target===$('pr'))$('pr').close()}}
