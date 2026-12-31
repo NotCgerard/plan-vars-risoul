@@ -7,7 +7,7 @@ const larg=(t,w)=>LG[w+t]??=(cv.font=`${w} 20px "Barlow Semi Condensed",sans-ser
 document.fonts?.ready.then(()=>{for(const k in LG)delete LG[k];go()});
 function noms(z,bx){const W=s.clientWidth,H=s.clientHeight,rte=S.length>0;let h='';
  const libre=b=>!bx.some(a=>b[0]<a[2]&&b[2]>a[0]&&b[1]<a[3]&&b[3]>a[1]);
- for(const id of['zz','cl','pn','d']){const e=$(id);if(e.offsetParent&&e.offsetWidth)bx.push([e.offsetLeft-4,e.offsetTop-4,e.offsetLeft+e.offsetWidth+4,e.offsetTop+e.offsetHeight+4])}
+ for(const id of['zz','cl','mto','pn','d']){const e=$(id);if(e.offsetParent&&e.offsetWidth)bx.push([e.offsetLeft-4,e.offsetTop-4,e.offsetLeft+e.offsetWidth+4,e.offsetTop+e.offsetHeight+4])}
  // c : centres possibles ; oblige : toujours affiché
  const pose=(cle,c,t,fs,col,w,op=1,oblige)=>{fs=+(fs*PRF.ts).toFixed(1);const tw=larg(t,w)*fs/2+3,th=fs*.56+2,box=([x,y])=>[x-tw,y-th,x+tw,y+th];let k=der0.get(cle);
   const bon=p=>{if(!p)return false;const b=box(p);return b[0]>1&&b[2]<W-1&&b[1]>1&&b[3]<H-1&&libre(b)};
@@ -77,7 +77,8 @@ function panneau(){pastille();if(rt>=0&&signe()!==sig){rt=-1;memo();if(auto1)rac
  $('pw').innerHTML=ok?tard(L)+lia(S):'';
  $('pk').innerHTML=S.map((z,i)=>`<button data-e="${i}"><i style="background:${z.l!=null?C.lift:C[z.c]}">${i+1}</i>${nmS(z)}${PRF.lt&&z.l==null?` (${LET[z.c]})`:''}</button>`).join('');
  $('ri').innerHTML=`<b>${t}.</b> <button class="z" id="rv">Voir sur le plan</button>`;$('rv').onclick=()=>$('m').scrollIntoView({block:'start'});$('go').hidden=!ok;etape()}
-function pastille(){const e=$('tb').querySelector('em');e.hidden=!S.length;e.textContent=S.length||'';e.setAttribute('aria-label',S.length?`${S.length} étapes`:'')}
+let puce0=null;
+function pastille(){puce0?.();const e=$('tb').querySelector('em');e.hidden=!S.length;e.textContent=S.length||'';e.setAttribute('aria-label',S.length?`${S.length} étapes`:'')}
 $('pt').onclick=()=>{ouv=!ouv;panneau();if(!ouv&&S.length)cadre(S);go()};
 let tt;function toast(c,ret){const n=c.split('|')[1].replace('↑',''),x=$('to');$('tm').textContent=`${fer.has(c)?'Fermé':'Rouvert'} : ${n}`;x.hidden=false;clearTimeout(tt);tt=setTimeout(()=>x.hidden=true,8000);
  $('ta').hidden=false;$('ta').onclick=()=>{x.hidden=true;if(ret)return ret();bascule(c);gard();form();calc();if(sel>=0)show(sel)}}

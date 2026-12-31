@@ -1,3 +1,4 @@
+import {range, LIEUX} from './meteo.mjs';
 // Bulletins factices, même structure que les vrais (icône de type, nom, horaires, remarque, icône d'état)
 import {analyse, NOMS, partiel} from './lire.mjs';
 import assert from 'node:assert/strict';
@@ -26,4 +27,7 @@ for (const t of ['', 'Fermeture à 15h30', 'ferme à 15h', 'neige dure', 'damée
   assert.deepEqual(a.e['Vars|Sagnes'], ['F', '1er mur ferme de b19 à b14', '', '', 'O']); assert.equal(a.e['Vars|Vallon'][0], 'O'); }
 assert.throws(() => analyse('<html>panne</html>', 'Vars'));
 assert.ok(analyse(page(lignes('Vars').slice(0, 20)), 'Vars').manquants.length > 10);
+{ const T = [...Array(48).keys()].map(k => `2026-12-${31 + Math.floor((8 + k) / 24) > 31 ? '31' : '31'}T${String((8 + k) % 24).padStart(2, '0')}:00`), un = (e, t = -6.3) => ({elevation: e, hourly_units: {temperature_2m: '°C', wind_gusts_10m: 'km/h', snowfall: 'cm'}, hourly: {time: T, temperature_2m: T.map(() => t), apparent_temperature: T.map(() => -0.2), weather_code: T.map(() => 77), wind_speed_10m: T.map(() => 25.3), wind_gusts_10m: T.map(() => 62.6), snowfall: T.map(() => .14)}});
+  const j = LIEUX.map(l => un(l.a)), m = range(j, '2026-12-31T07:37:00Z'); assert.equal(m.p.length, 3); assert.deepEqual(m.p[0].h[0], ['2026-12-31T08:00', -6, 0, 77, 25, 63, .1]);
+  assert.throws(() => range(j.slice(1))); assert.throws(() => range([un(2550, null), j[1], j[2]])); assert.throws(() => range([un(900), j[1], j[2]])); }
 console.log('analyseur : tests réussis');

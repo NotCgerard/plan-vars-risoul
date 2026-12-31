@@ -38,6 +38,11 @@ jobs:
         env:
           SITE: ${{ steps.conf.outputs.base_url }}
         run: node robot/lire.mjs
+      - name: Météo
+        continue-on-error: true
+        env:
+          SITE: ${{ steps.conf.outputs.base_url }}
+        run: node robot/meteo.mjs
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

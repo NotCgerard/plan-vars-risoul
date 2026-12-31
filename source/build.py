@@ -73,7 +73,7 @@ r(";fit([Math.min(...x)-m,Math.min(...y)+98-m,Math.max(...x)+m,Math.max(...y)+98
 r("bascule(c);gard();form();calc();if(sel>=0)show(sel)}","bascule(c);gard();form();calc();if(sel>=0)show(sel);toast(c)}")
 r("const z=S[b.dataset.e];cadre([z]);","const z=S[b.dataset.e];ouv=false;panneau();cadre([z]);")
 r("R[k]=c[b.dataset.i];l.hidden=true;form();calc(true)}","R[k]=c[b.dataset.i];l.hidden=true;form();f.blur();calc(true);if(R.a&&R.b)setTimeout(()=>$('m').scrollIntoView({block:'start'}),60)}")
-i=t.index("// ---- bulletins : etat.json");t=t[:i]+open('confort.js').read()+open('position.js').read().replace('__REEL__',open(W+'reel.json').read())+open('anim.js').read()+open('alerte.js').read()+t[i:]
+i=t.index("// ---- bulletins : etat.json");t=t[:i]+open('confort.js').read()+open('position.js').read().replace('__REEL__',open(W+'reel.json').read())+open('anim.js').read()+open('alerte.js').read()+open('meteo.js').read()+t[i:]
 r("let first=true;const start=","anime();\nlet first=true;const start=")
 r('<div id="er" aria-live="polite"></div>','<div id="av" role="alert" hidden></div><div id="er" aria-live="polite"></div>')
 t=t.replace('</body>','',1)
@@ -118,6 +118,8 @@ _g='<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentC
 r('aria-controls="pf">Filtres</button>','aria-controls="pf"></button>')
 r('aria-controls="pz">Secteurs</button>','aria-controls="pz">'+_g+'<span>Secteurs</span></button>')
 r("$('bf').innerHTML=n?`Filtres <b>${n} masqué${n>1?'s':''}</b>`:'Filtres';","$('bf').innerHTML='"+_f+"'+(n?`<span>Filtres <b>${n} masqué${n>1?'s':''}</b></span>`:'<span>Filtres</span>');$('bf').classList.toggle('act',!!n);")
+r('<div id="pn" hidden>','<button id="mto" hidden></button><div id="pn" hidden>')
+r('<dialog id="pr"','<dialog id="md" aria-labelledby="mdt"><h2 id="mdt">Météo du domaine</h2><div id="mz"></div><p class="mn">Prévision calculée, pas une mesure sur place : le temps change vite en montagne. Pour le risque d’avalanche, consultez l’affichage des pisteurs. Données <a href="https://open-meteo.com/">Open-Meteo.com</a>, licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>, valeurs arrondies.</p><button class="z" id="mx0">Fermer</button></dialog><dialog id="pr"')
 VN=open('/home/claude/pages/VERSION').read().strip();VD=datetime.datetime.now(zoneinfo.ZoneInfo('Europe/Paris')).strftime('%d/%m/%Y à %Hh%M')
 r('<script>\n{\n',f'<p class="w" style="color:var(--mut)">Tracés réels utilisés pour la position : <a href="https://www.openstreetmap.org/copyright">© les contributeurs d’OpenStreetMap</a>, licence ODbL. Passages plats et remontées calculés d’après le relief de l’IGN, via Mapterhorn. La position reste sur votre téléphone.</p><p class="w" id="ver" style="padding-bottom:24px;color:var(--mut)">Version {VN}, du {VD}</p>\n<script>\n{{\n')
 # ---- trois onglets : Plan, Itinéraire, Infos
@@ -155,12 +157,12 @@ for n in('barlow','barlow-semi-condensed'):
 json.dump(dict(name='Plan Vars Risoul 2026-2027',short_name='Vars Risoul',lang='fr',start_url='./',scope='./',display='standalone',background_color='#ffffff',theme_color='#ffffff',icons=[dict(src=f'icone-{s}.png',sizes=f'{s}x{s}',type='image/png') for s in(192,512)]),open(O+'manifest.webmanifest','w'),ensure_ascii=False)
 F=['./','manifest.webmanifest','icone-180.png','icone-192.png','icone-512.png']+sorted('polices/'+os.path.basename(f) for f in glob.glob(O+'polices/*.woff2'))
 h=hashlib.sha256();[h.update(open(O+(f if f!='./' else 'index.html'),'rb').read()) for f in F]
-open(O+'sw.js','w').write('''// Garde l'application complète sur le téléphone. etat.json n'est jamais pris ici : la page gère sa dernière copie.
+open(O+'sw.js','w').write('''// Garde l'application complète sur le téléphone. etat.json et meteo.json ne sont jamais pris ici : la page gère sa dernière copie.
 const V='vr-%s',F=%s;
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'}))))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('vr-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('message',e=>{if(e.data==='maj')self.skipWaiting()});
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.endsWith('/etat.json'))return;
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||/\\/(etat|meteo)\\.json$/.test(u.pathname))return;
  e.respondWith(caches.open(V).then(c=>c.match(e.request.mode==='navigate'?'./':e.request,{ignoreSearch:true})).then(r=>r||fetch(e.request)))});
 '''%(h.hexdigest()[:10],json.dumps(F)))
 open(O+'.nojekyll','w').close()
