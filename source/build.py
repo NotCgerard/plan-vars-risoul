@@ -110,9 +110,14 @@ r("form();calc();if(d?.V){","form();calc();reprend();if(rt>=0)first=false;if(d?.
 import datetime,zoneinfo
 _a='<li><b>Raccord laissé de côté :</b>'
 assert t.count(_a)==1
-t=t.replace(_a,"<li><b>Pistes ouvertes en partie :</b> quand une remarque du bulletin annonce une partie fermée, la piste est classée fermée et les itinéraires l’évitent. Sa fiche cite la remarque. Vous pouvez la rouvrir.</li>\n<li><b>Remontées animées :</b> elles tournent d’après le dernier bulletin du jour et les horaires annoncés, pas en direct. Une remontée grise est à l’arrêt ou pas confirmée. Une remontée barrée est fermée.</li>\n"+_a)
+t=t.replace(_a,"<li><b>Pistes ouvertes en partie :</b> quand une remarque du bulletin annonce une partie fermée, la piste est classée fermée et les itinéraires l’évitent. Sa fiche cite la remarque. Vous pouvez la rouvrir.</li>\n<li><b>Remontées animées :</b> elles tournent d’après le dernier bulletin du jour et les horaires annoncés, pas en direct. Des sièges pâles et immobiles signalent une remontée à l’arrêt ou pas confirmée. Une remontée barrée est fermée.</li>\n"+_a)
 r("e.style.display=off.has(o.k)?'none':'';if(!off.has(o.k))bx.push(","const vu=!off.has(o.k)&&(V.k>=LOIN||N.indexOf(o)===sel);e.style.display=vu?'':'none';if(vu)bx.push(")
 r("function draw(){raf=0;","// en vue d'ensemble : pistes, remontées et fermetures seulement ; les lieux arrivent en zoomant\nconst LOIN=.36;\nfunction draw(){raf=0;")
+_f='<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 6h9M16 6h2M2 14h2M9 14h9"/><circle cx="13.500" cy="6" r="2.300"/><circle cx="6.500" cy="14" r="2.300"/></svg>'
+_g='<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.500 16.500 7.500 6l3.500 6 2-3 5.500 7.500z"/></svg>'
+r('aria-controls="pf">Filtres</button>','aria-controls="pf"></button>')
+r('aria-controls="pz">Secteurs</button>','aria-controls="pz">'+_g+'<span>Secteurs</span></button>')
+r("$('bf').innerHTML=n?`Filtres <b>${n} masqué${n>1?'s':''}</b>`:'Filtres';","$('bf').innerHTML='"+_f+"'+(n?`<span>Filtres <b>${n} masqué${n>1?'s':''}</b></span>`:'<span>Filtres</span>');$('bf').classList.toggle('act',!!n);")
 VN=open('/home/claude/pages/VERSION').read().strip();VD=datetime.datetime.now(zoneinfo.ZoneInfo('Europe/Paris')).strftime('%d/%m/%Y à %Hh%M')
 r('<script>\n{\n',f'<p class="w" style="color:var(--mut)">Tracés réels utilisés pour la position : <a href="https://www.openstreetmap.org/copyright">© les contributeurs d’OpenStreetMap</a>, licence ODbL. Passages plats et remontées calculés d’après le relief de l’IGN, via Mapterhorn. La position reste sur votre téléphone.</p><p class="w" id="ver" style="padding-bottom:24px;color:var(--mut)">Version {VN}, du {VD}</p>\n<script>\n{{\n')
 # ---- trois onglets : Plan, Itinéraire, Infos
