@@ -25,6 +25,8 @@ for (const t of ['1ER MUR FERME DE B19 À B14', 'Partie haute fermée', 'mur fer
 for (const t of ['', 'Fermeture à 15h30', 'ferme à 15h', 'neige dure', 'damée cette nuit', 'fermeture 16:00', 'partie basse non damée', 'damée en partie']) assert.ok(!partiel(t), t);
 { const a = analyse(page(lignes('Vars', {sagnes: ['O', '1ER MUR FERME DE B19 À B14'], vallon: ['O', 'neige dure']})), 'Vars');
   assert.deepEqual(a.e['Vars|Sagnes'], ['F', '1er mur ferme de b19 à b14', '', '', 'O']); assert.equal(a.e['Vars|Vallon'][0], 'O'); }
+{ const h = page(lignes('Risoul')), k = (n, c) => t => t.replace(new RegExp(`(title='${n}'[\\s\\S]*?image/damage/)0`), '$1' + c), a = analyse(k('COQS', 4)(k('LAPINS', 1)(k('LAC', 7)(h))), 'Risoul');
+  assert.equal(a.e['Risoul|Lapins'][5], '1'); assert.equal(a.e['Risoul|Coqs'][5], '4'); assert.equal(a.e['Risoul|Lac'].length, 5); assert.equal(a.e['Risoul|Hysope'].length, 5); }
 assert.throws(() => analyse('<html>panne</html>', 'Vars'));
 assert.ok(analyse(page(lignes('Vars').slice(0, 20)), 'Vars').manquants.length > 10);
 { const T = [...Array(48).keys()].map(k => `2026-12-${31 + Math.floor((8 + k) / 24) > 31 ? '31' : '31'}T${String((8 + k) % 24).padStart(2, '0')}:00`), un = (e, t = -6.3) => ({elevation: e, hourly_units: {temperature_2m: '°C', wind_gusts_10m: 'km/h', snowfall: 'cm'}, hourly: {time: T, temperature_2m: T.map(() => t), apparent_temperature: T.map(() => -0.2), weather_code: T.map(() => 77), wind_speed_10m: T.map(() => 25.3), wind_gusts_10m: T.map(() => 62.6), snowfall: T.map(() => .14)}});

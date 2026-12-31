@@ -45,6 +45,8 @@ export function analyse(html, station) {
     const cle = C[n]; if (!cle) { inconnus.push(nom); continue; }
     const etat = st === 'O' || st === 'P' ? st : 'F', part = partiel(com);
     const v = [part ? 'F' : etat, com.toLowerCase(), h?.[1] || '', h?.[2] || '', st];
+    // damage : 1 = damée, 4 = damée en partie ; 0 = rien d'indiqué
+    const dm = bloc.match(/image\/damage\/([A-Za-z0-9_-]+)\.svg/i)?.[1]; if (cle[0] !== '↑' && dm && dm !== '0') { if (dm === '1' || dm === '4') v.push(dm); else console.log('code de damage inconnu :', station, nom, dm); }
     const k = station + '|' + cle;
     // deux téléskis de Crévoux : un seul ouvert suffit
     if (!e[k] || (n.startsWith('tk crevoux') && 'FPO'.indexOf(v[0]) > 'FPO'.indexOf(e[k][0]))) e[k] = v;
@@ -74,6 +76,7 @@ async function main() {
       console.log(s, 'bulletin', a.maj, '| reconnus', a.attendus - a.manquants.length + '/' + a.attendus, '| manquants :', a.manquants.join(', ') || 'aucun', '| hors plan :', a.inconnus.length);
       if (a.manquants.length > a.attendus * .1) throw new Error('trop de noms manquants, lecture refusée');
       Object.assign(out.e, a.e); out.li[s] = a.liaison; out.st[s] = {maj: a.maj, ok: true};
+      console.log('  damées :', Object.values(a.e).filter(v => v[5] === '1').length, '| en partie :', Object.values(a.e).filter(v => v[5] === '4').length);
       console.log('  fermés :', Object.keys(a.e).filter(k => a.e[k][0] === 'F').map(k => k.split('|')[1]).join(', '));
     } catch (x) {
       rate++; console.log(`::warning::${s} : ${x.message}`);

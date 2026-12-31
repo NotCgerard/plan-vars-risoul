@@ -27,11 +27,13 @@ r("$('lp').innerHTML=li('pic');","$('lp').innerHTML=li('pic');$('lw').innerHTML=
 r('<button data-g="${i}">Voir sur le plan</button></div></article>','<div class="cb">${o.url?lcam(o,"lk"):""}<button data-g="${i}">Voir sur le plan</button></div></div></article>')
 i=t.index('<div class="l" id="lp"></div></section>')+len('<div class="l" id="lp"></div></section>')
 t=t[:i]+'\n<section class="w" style="padding-top:0"><h2>Webcams</h2><p>Chaque lien ouvre la page du fournisseur de la station. Il faut du réseau. Regardez l’heure de l’image : elle peut dater. Une webcam ne dit pas si une piste est ouverte. Les emplacements sur le plan sont approximatifs.</p><div class="l" id="lw"></div></section>'+t[i:]
+_w='<section class="w" style="padding-top:0"><h2>Webcams</h2>';assert t.count(_w)==1
+t=t.replace(_w,'<section class="w" style="padding-top:0"><h2>Pistes damées</h2><div id="ld"></div><p class="mn">Tel que signalé par les stations. L’heure est celle du bulletin, pas celle du passage de la dameuse, qui n’est pas publiée. La neige tombée depuis a pu recouvrir la piste. Une piste absente de la liste n’est pas forcément non damée.</p></section>\n'+_w)
 # chapitres dépliables
 def pli(m):
     ti=m[2]; k=re.sub(r'\W+','-',ti.lower()).strip('-')
     return f'{m[1]}<details class="ch" data-ch="{k}"{" open" if ti=="Itinéraire" else ""}><summary><h2>{ti}</h2></summary>{m[3]}</details></section>'
-t,n=re.subn(r'(<section class="w"[^>]*>)<h2>([^<]*)</h2>(.*?)</section>',pli,t,flags=re.S);assert n==7,n
+t,n=re.subn(r'(<section class="w"[^>]*>)<h2>([^<]*)</h2>(.*?)</section>',pli,t,flags=re.S);assert n==8,n
 r('<div id="ret"><div class="w"><div><h2>Ne ratez pas la liaison</h2>','<div id="ret"><details class="ch" data-ch="liaison" open><summary class="s"><h2>Ne ratez pas la liaison</h2></summary><div class="w"><div>')
 i=t.index('<h3>Rentrer à Risoul</h3>');j=t.index('</div></div></div>',i);t=t[:j]+'</div></div></details></div>'+t[j+18:]
 r('contre 2 557 m ailleurs.','contre 2 557 m ailleurs. Ceux des pistes sont calculés d’après le relief de l’IGN et arrondis à 10 m.')
@@ -73,7 +75,7 @@ r(";fit([Math.min(...x)-m,Math.min(...y)+98-m,Math.max(...x)+m,Math.max(...y)+98
 r("bascule(c);gard();form();calc();if(sel>=0)show(sel)}","bascule(c);gard();form();calc();if(sel>=0)show(sel);toast(c)}")
 r("const z=S[b.dataset.e];cadre([z]);","const z=S[b.dataset.e];ouv=false;panneau();cadre([z]);")
 r("R[k]=c[b.dataset.i];l.hidden=true;form();calc(true)}","R[k]=c[b.dataset.i];l.hidden=true;form();f.blur();calc(true);if(R.a&&R.b)setTimeout(()=>$('m').scrollIntoView({block:'start'}),60)}")
-i=t.index("// ---- bulletins : etat.json");t=t[:i]+open('confort.js').read()+open('position.js').read().replace('__REEL__',open(W+'reel.json').read())+open('anim.js').read()+open('alerte.js').read()+open('meteo.js').read()+t[i:]
+i=t.index("// ---- bulletins : etat.json");t=t[:i]+open('damage.js').read()+open('confort.js').read()+open('position.js').read().replace('__REEL__',open(W+'reel.json').read())+open('anim.js').read()+open('alerte.js').read()+open('meteo.js').read()+t[i:]
 r("let first=true;const start=","anime();\nlet first=true;const start=")
 r('<div id="er" aria-live="polite"></div>','<div id="av" role="alert" hidden></div><div id="er" aria-live="polite"></div>')
 t=t.replace('</body>','',1)
