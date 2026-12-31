@@ -8,6 +8,8 @@ Plan interactif des pistes de Vars et de Risoul (La Forêt Blanche), saison 2026
 
 ## Installer sur iPhone
 
+Notice à imprimer ou à envoyer : **[installer-sur-iphone.pdf](installer-sur-iphone.pdf)** (une page, avec un code QR).
+
 À faire **avec du réseau, avant d'aller skier** :
 
 1. Ouvrir https://notcgerard.github.io/plan-vars-risoul/ dans Safari.
