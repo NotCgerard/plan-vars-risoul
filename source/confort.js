@@ -49,15 +49,15 @@ $('pl').onclick=()=>plein(!racine.classList.contains('plein'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sd').open&&racine.classList.contains('plein'))plein(false)});
 // mode en route : une étape à la fois, avancée à la main
 let rt=-1,sig='';const RK0='vr-route',signe=()=>S.map(z=>z.k).join('>');
-const memo=()=>{try{rt<0?localStorage.removeItem(RK0):localStorage.setItem(RK0,JSON.stringify({j:jour(),i:rt,s:sig}))}catch{}};
+const memo=()=>{try{rt<0?localStorage.removeItem(RK0):localStorage.setItem(RK0,JSON.stringify({j:jour(),i:rt,s:sig,w:R.w}))}catch{}};
 function demarre(i){rt=i;if($('ta').hidden)$('to').hidden=true;sig=signe();ouv=false;if(!racine.classList.contains('plein')){auto1=true;racine.classList.add('plein')}const a=auto1;plein(true);auto1=a;$('d').hidden=true;sel=-1;$('hi').setAttribute('d','');panneau();cadre([S[rt]]);memo()}
 function arrete(){const a=auto1;rt=-1;memo();if(attente){attente=false;R.mx=PRF.mx;R.tk=PRF.tk;form();calc()}panneau();if(a)plein(false);else if(S.length)cadre(S);go()}
 const aller=i=>{if(i<0)return;if(i>=S.length)return arrete();rt=i;memo();panneau();cadre([S[rt]])};
 function etape(){const z=S[rt],e=$('er');$('pn').classList.toggle('rte',rt>=0);racine.classList.toggle('enr',rt>=0);
  const P=$('rt').children,idx=S.flatMap((q,i)=>q.g.map(()=>i)),n=idx.length;for(let i=0;i<P.length;i++)P[i].setAttribute('opacity',rt<0||idx[i%n]===rt?1:.35);
- if(rt<0){e.innerHTML='';return}
+ if(rt<0){e.innerHTML='';prop=null;carte();return}
  const li=document.querySelectorAll('#ro .st li')[rt],txt=[...li.querySelectorAll('p')].map(p=>p.innerHTML).filter(Boolean),nx=S[rt+1],reste=S.slice(rt).filter(q=>q.l!=null);
- $('pw').innerHTML=tard(reste)+lia(S.slice(rt));$('cl').textContent='× Arrêter';
+ $('pw').innerHTML=(prop?'':rappel())+tard(reste)+lia(S.slice(rt));$('cl').textContent='× Arrêter';
  e.innerHTML=`<div class="eh"><i style="background:${z.l!=null?C.lift:C[z.c]}">${rt+1}</i><div><small>Étape ${rt+1} sur ${S.length}</small><b>${nmS(z)}</b></div></div>${txt.map(t=>`<p>${t}</p>`).join('')}<p class="en">${nx?`Ensuite : <b>${nmS(nx)}</b>`:'Dernière étape avant l’arrivée.'}</p><div class="eb"><button id="ep"${rt?'':' disabled'}>Précédent</button><button id="es">${nx?'Étape suivante':'Terminer'}</button></div><button id="ef">C’est fermé</button>`;
  $('ep').onclick=()=>aller(rt-1);$('es').onclick=()=>aller(rt+1);$('ef').onclick=fermeici}
 // fermeture constatée en route : nouveau trajet depuis le début de l'étape en cours, pas depuis le départ initial
@@ -67,7 +67,7 @@ function fermeici(){const z=S[rt],av={a:R.a,i:rt},c=z.k;let n=null;if(z.l!=null)
  toast(c,()=>{bascule(c);R.a=av.a;rt=-1;form();calc();if(S.length)demarre(Math.min(av.i,S.length-1))})}
 $('cl').onclick=()=>rt>=0?arrete():efface();
 setInterval(()=>{if(rt>=0)etape()},6e4);
-function reprend(){try{const m=JSON.parse(localStorage.getItem(RK0));if(m?.j===jour()&&S.length&&m.s===signe()&&S[m.i])demarre(m.i)}catch{}}
+function reprend(){try{const m=JSON.parse(localStorage.getItem(RK0));if(m?.j!==jour()||!R.a||!R.b)return;const ok=e=>{const o=e.l!=null?G.l[e.l]:G.p[e.p];return o&&ky(o)===e.k&&(e.l!=null||e.s>=0&&e.e<=cum(o.pts).at(-1)+1)};if(m.s!==signe()&&Array.isArray(m.w)&&m.w.length&&m.w.every(ok))calc(false,m.w);if(S.length&&m.s===signe()&&S[m.i]){demarre(m.i);controle()}else if(R.w===m.w)calc()}catch{}}
 let ouv=false;
 function panneau(){pastille();if(rt>=0&&signe()!==sig){rt=-1;memo();if(auto1)racine.classList.remove('plein')}const p=$('pn'),plein=$('ro').innerHTML!=='';p.hidden=!plein;$('ri').innerHTML='';if(!plein){etape();return}
  const L=S.filter(z=>z.l!=null),mx=Math.max(-1,...S.filter(z=>z.c).map(z=>RG[z.c])),der=L.map(z=>G.l[z.l]).sort((a,b)=>a.f<b.f?-1:1)[0],ok=S.length>0;
@@ -81,7 +81,7 @@ function pastille(){const e=$('tb').querySelector('em');e.hidden=!S.length;e.tex
 $('pt').onclick=()=>{ouv=!ouv;panneau();if(!ouv&&S.length)cadre(S);go()};
 let tt;function toast(c,ret){const n=c.split('|')[1].replace('↑',''),x=$('to');$('tm').textContent=`${fer.has(c)?'Fermé':'Rouvert'} : ${n}`;x.hidden=false;clearTimeout(tt);tt=setTimeout(()=>x.hidden=true,8000);
  $('ta').hidden=false;$('ta').onclick=()=>{x.hidden=true;if(ret)return ret();bascule(c);gard();form();calc();if(sel>=0)show(sel)}}
-function dis(t){const x=$('to');$('tm').textContent=t;$('ta').hidden=true;x.hidden=false;clearTimeout(tt);tt=setTimeout(()=>x.hidden=true,6000)}
+function dis(t,ms=6000){const x=$('to');$('tm').textContent=t;$('ta').hidden=true;x.hidden=false;clearTimeout(tt);tt=setTimeout(()=>x.hidden=true,ms)}
 $('go').onclick=()=>demarre(0);
 $('sos').onclick=()=>$('sd').showModal();$('sx').onclick=()=>$('sd').close();
 // position GPS à lire aux secours : demandée à la main, jamais envoyée ni enregistrée

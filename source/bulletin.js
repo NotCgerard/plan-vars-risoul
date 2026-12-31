@@ -20,18 +20,19 @@ function bandeau(){const b=$('bu'),v=vieux();$('et').classList.toggle('al',v);
 const leg=()=>{const v=vieux(),l=$('lg');l.className=v?'al':'';l.innerHTML='<svg width="20" height="20" viewBox="-10 -10 20 20"><circle r="8.500" fill="#fff" stroke="#b3121a" stroke-width="2"/><path d="M-3.800-3.800L3.800 3.800M3.800-3.800L-3.800 3.800" stroke="#b3121a" stroke-width="2.500"/></svg><span>'+(!E?'Fermé au 28 décembre. Vérifiez les ouvertures.':v?`Fermé ${esc(quand(E.st.Vars?.maj||E.st.Risoul?.maj).t.replace(/^/,'le '))}. Liste périmée.`:`Fermé. Bulletin lu ${esc(quand([E.st.Vars.maj,E.st.Risoul.maj].sort()[0]).t)}.`)+'</span>'};
 const valide=e=>e?.v===1&&e.st&&e.e&&typeof e.e==='object'&&Object.values(e.st).every(x=>!isNaN(new Date(x.maj)))&&Object.values(e.e).every(x=>Array.isArray(x)&&'OPF'.includes(x[0]));
 const net=e=>{for(const k in e.e)e.e[k]=e.e[k].map(esc);return e};
-function redess(){form();calc();if(sel>=0)show(sel)}
 async function actualise(main){if(enc)return;enc=true;msg='';bandeau();
  try{const r=await fetch('etat.json?'+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)throw 0;const e=net(await r.json());if(!valide(e))throw 0;
   // ne jamais remplacer un bulletin par un plus ancien
   if(E)for(const s in E.st)if(!e.st[s]||e.st[s].maj<E.st[s].maj){e.st[s]=E.st[s];e.li[s]=E.li?.[s];for(const k in e.e)if(k.startsWith(s+'|'))delete e.e[k];for(const k in E.e)if(k.startsWith(s+'|'))e.e[k]=E.e[k]}
-  try{localStorage.setItem(EK,JSON.stringify(e))}catch{}applique(e);redess();if(main)msg='C’est la dernière version disponible. Les bulletins sont relus plusieurs fois par jour : fiez-vous à l’heure affichée.'}
+  try{localStorage.setItem(EK,JSON.stringify(e))}catch{}const av=E&&JSON.stringify([E.e,E.li]);applique(e);if(av!==JSON.stringify([e.e,e.li]))majtrajet();if(main)msg='C’est la dernière version disponible. Les bulletins sont relus plusieurs fois par jour : fiez-vous à l’heure affichée.'}
  catch{msg=navigator.onLine?'Mise à jour impossible pour le moment. Dernière liste conservée.':'Pas de réseau. Dernière liste conservée.'}
  enc=false;bandeau()}
 try{const e=JSON.parse(localStorage.getItem(EK));if(valide(e))applique(e)}catch{}
 bandeau();$('ac').onclick=()=>actualise(true);
 let der=0;const auto=()=>{if(document.visibilityState==='visible'&&Date.now()-der>6e4){der=Date.now();actualise()}else bandeau()};
 document.addEventListener('visibilitychange',auto);addEventListener('online',()=>{der=0;auto()});setTimeout(auto,300);
+// appli gardée à l'écran : relecture toutes les 5 minutes
+setInterval(()=>{if(document.visibilityState==='visible')auto()},3e5);
 document.querySelectorAll('a[href^=http]').forEach(a=>{a.target='_blank';a.rel='noopener'});
 // chapitres : état retenu sur le téléphone
 {const C='vr-chap';let m={};try{m=JSON.parse(localStorage.getItem(C))||{}}catch{}

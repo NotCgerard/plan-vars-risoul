@@ -69,8 +69,9 @@ r(";fit([Math.min(...x)-m,Math.min(...y)+98-m,Math.max(...x)+m,Math.max(...y)+98
 r("bascule(c);gard();form();calc();if(sel>=0)show(sel)}","bascule(c);gard();form();calc();if(sel>=0)show(sel);toast(c)}")
 r("const z=S[b.dataset.e];cadre([z]);","const z=S[b.dataset.e];ouv=false;panneau();cadre([z]);")
 r("R[k]=c[b.dataset.i];l.hidden=true;form();calc(true)}","R[k]=c[b.dataset.i];l.hidden=true;form();f.blur();calc(true);if(R.a&&R.b)setTimeout(()=>$('m').scrollIntoView({block:'start'}),60)}")
-i=t.index("// ---- bulletins : etat.json");t=t[:i]+open('confort.js').read()+open('position.js').read().replace('__REEL__',open(W+'reel.json').read())+open('anim.js').read()+t[i:]
+i=t.index("// ---- bulletins : etat.json");t=t[:i]+open('confort.js').read()+open('position.js').read().replace('__REEL__',open(W+'reel.json').read())+open('anim.js').read()+open('alerte.js').read()+t[i:]
 r("let first=true;const start=","anime();\nlet first=true;const start=")
+r('<div id="er" aria-live="polite"></div>','<div id="av" role="alert" hidden></div><div id="er" aria-live="polite"></div>')
 t=t.replace('</body>','',1)
 r('<script>\n{\n','<div id="to" role="status" hidden><span id="tm"></span><button id="ta">Annuler</button></div>\n<dialog id="sd" aria-labelledby="sh"><h2 id="sh">Secours</h2><p>Indiquez la piste et le numéro de la balise la plus proche.</p><a href="tel:+33492465814">Pistes de Vars<span>04 92 46 58 14</span></a><a href="tel:+33492462957">Pistes de Risoul<span>04 92 46 29 57</span></a><a href="tel:112">Urgences<span>112</span></a><button id="gb">Afficher ma position GPS</button><div id="gz" aria-live="polite"></div><button id="sx" style="margin-top:14px">Fermer</button></dialog>\n<script>\n{\n')
 import math as _m
